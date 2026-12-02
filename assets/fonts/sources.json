@@ -25,6 +25,13 @@
       "source": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2",
       "bytes": 38460,
       "sha256": "5d91eb5d522a03081946c44c8ca17c902230dfed5f0f9b5014262135d47b15b2"
+    },
+    {
+      "file": "dm-serif-display-amp.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=-nFnOHM81r4j6k0gjAW3mujVU2B2K_J71djz3WnX&skey=b35e2c4c711f6b3&v=v17",
+      "subset": "text=&",
+      "bytes": 880,
+      "sha256": "afe01e1ce4fa1275aae46ac16f64920762ae18aeeb74847e8d5a4a6e774cc65d"
     }
   ],
   "licenses": {
