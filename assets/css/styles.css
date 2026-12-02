@@ -15,7 +15,7 @@
   --line:#e6ddcf;
   --line-2:#ece4d6;
   --ink:#1b2942;
-  --body:#5c6678;
+  --body:#454e60;
   --muted:#676f7d;
   --white:#ffffff;
   --serif:"DM Serif Display Amp","Playfair Display",Georgia,"Times New Roman",serif;
@@ -110,7 +110,7 @@ section{position:relative}
 .dropdown a:hover{background:var(--cream);color:var(--orange-text)}
 .dropdown-cols{display:grid;grid-template-columns:1fr 1fr;gap:.1rem;min-width:430px}
 
-.nav-toggle{display:none;background:none;border:0;cursor:pointer;color:var(--ink);padding:6px}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;color:var(--ink);padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
 .nav-toggle svg{width:28px;height:28px}
 
 /* ============================================================
@@ -170,7 +170,7 @@ section{position:relative}
 .feature .fic{width:58px;height:58px;margin:0 auto 1.1rem;display:grid;place-items:center;color:var(--orange)}
 .feature .fic svg{width:42px;height:42px;stroke-width:1.4}
 .feature h3{font-size:1.05rem;margin-bottom:.5rem}
-.feature p{font-size:.88rem;color:var(--body);margin:0}
+.feature p{font-size:.95rem;color:var(--body);margin:0}
 
 /* mission/vision cards */
 .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
@@ -230,7 +230,7 @@ section{position:relative}
   border:4px solid var(--cream)}
 .step .sic{color:var(--orange);margin-bottom:.6rem}
 .step h3{font-size:1rem;margin-bottom:.4rem}
-.step p{font-size:.82rem;margin:0}
+.step p{font-size:.95rem;margin:0}
 
 /* vertical timeline (process page) */
 .timeline{max-width:880px;margin:0 auto;display:grid;gap:2.5rem}
@@ -255,7 +255,7 @@ section{position:relative}
 .form-card label{display:block}
 .form-field{width:100%;padding:.85rem 1rem;border:1px solid var(--line);border-radius:5px;background:#fff;
   font-family:var(--sans);font-size:.95rem;color:var(--ink);margin-bottom:1rem}
-.form-field:focus{outline:none;border-color:var(--orange-text);box-shadow:0 0 0 3px rgba(223,113,43,.12)}
+.form-field:focus{outline:none;border-color:var(--orange-text);box-shadow:0 0 0 3px rgba(161,76,27,.35)}
 textarea.form-field{min-height:120px;resize:vertical}
 .map-card{border-radius:8px;overflow:hidden;border:1px solid var(--line-2);box-shadow:var(--shadow-sm);background:#fff}
 .map-card iframe{width:100%;height:340px;border:0;display:block}
@@ -287,7 +287,7 @@ textarea.form-field{min-height:120px;resize:vertical}
 .footer-col a,.footer-col li{font-size:.9rem;color:var(--body)}
 .footer-col a:hover{color:var(--orange-text)}
 .socials{display:flex;gap:.8rem;margin-top:1.4rem}
-.socials a{width:38px;height:38px;border-radius:50%;background:rgba(22,36,61,.07);display:grid;place-items:center;color:var(--navy);transition:.2s}
+.socials a{width:44px;height:44px;border-radius:50%;background:rgba(22,36,61,.07);display:grid;place-items:center;color:var(--navy);transition:.2s}
 .socials a:hover{background:var(--orange);color:#fff}
 .socials svg{width:18px;height:18px}
 .footer-bottom{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0;text-align:center;font-size:.82rem;color:var(--muted)}
@@ -300,13 +300,15 @@ textarea.form-field{min-height:120px;resize:vertical}
   .footer-brand{grid-column:1/-1}
   .features-4{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .step:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;max-width:calc(50% - 1rem)}
   .steps::before{display:none}
   .gallery-4{grid-template-columns:repeat(2,1fr)}
   .proj-grid{grid-template-columns:repeat(4,1fr)}
   .proj-grid .p1{grid-column:span 2;grid-row:span 2}
 }
 @media(max-width:860px){
-  .nav-links,.header-phone,.header-actions{display:none}
+  .nav-links,.header-actions .btn{display:none}
+  .nav{gap:.4rem}
   .nav-toggle{display:inline-flex}
   .footer-grid{grid-template-columns:1fr 1fr}
   .nav.open .nav-links{display:flex;position:absolute;top:100px;left:0;right:0;flex-direction:column;
@@ -318,7 +320,7 @@ textarea.form-field{min-height:120px;resize:vertical}
   .nav.open .has-dropdown.open .dropdown{display:block}
   .nav.open .dropdown a{padding:.5rem 0}
   .nav{position:static}
-  .card-grid-3,.cards-3{grid-template-columns:1fr}
+  .cards-3{grid-template-columns:1fr}
   .cards-overlap{margin-top:-50px}
   .split,.tl-item,.tl-item.reverse{grid-template-columns:1fr;gap:1.8rem}
   .split.reverse .split-media,.tl-item.reverse .tl-media{order:0}
@@ -332,6 +334,9 @@ textarea.form-field{min-height:120px;resize:vertical}
   .features-4,.gallery-4,.gallery-3,.proj-grid,.contact-info-bar,.footer-grid{grid-template-columns:1fr}
   .footer-col{margin-bottom:.2rem}
   .steps{grid-template-columns:1fr}
+  .step:last-child:nth-child(odd){max-width:none}
+  .card-grid-3{grid-template-columns:1fr}
+  .svc-card .img{aspect-ratio:4/3}
   .proj-grid{grid-auto-rows:auto}
   .proj-grid .p1{grid-column:span 1;grid-row:span 1}
   .proj-grid>div{grid-column:span 1!important}
@@ -341,7 +346,7 @@ textarea.form-field{min-height:120px;resize:vertical}
   .pill{width:calc(50% - .6rem)}
 }
 
-@media(min-width:861px) and (max-width:1180px){.header-inner{gap:1rem}.nav{gap:1rem}.nav-links{gap:1rem}.header-phone{display:none}}
+@media(min-width:861px) and (max-width:1180px){.header-inner{gap:1rem}.nav{gap:1rem}.nav-links{gap:1rem}}
 @media(max-width:860px){.nav.open .nav-links{max-height:calc(100dvh - 100px);overflow-y:auto}.brand img{max-width:calc(100vw - 100px);object-fit:contain}}
 
 .reviews-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;align-items:start}
@@ -471,3 +476,43 @@ html.lb-lock{overflow:hidden}
 .pcard-cmp.is-easing .pcard-after{transition:clip-path .3s ease}
 .pcard-cmp.is-easing .pcard-line{transition:left .3s ease,opacity .2s ease}
 @media(prefers-reduced-motion:reduce){.pcard-cmp.is-easing .pcard-after,.pcard-cmp.is-easing .pcard-line{transition:none}}
+
+/* ============================================================
+   Taste review fixes (2026-12-02)
+   ============================================================ */
+/* keyboard focus ring everywhere (white on the dark hero and CTA bands) */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--orange-text);outline-offset:2px}
+:where(.hero,.cta) :where(a,button):focus-visible{outline-color:#fff}
+
+/* phone stays reachable below 1180px: icon-only 44px button */
+@media(max-width:1180px){
+  .header-phone{font-size:0;gap:0;width:44px;height:44px;justify-content:center;border-radius:50%;background:rgba(22,36,61,.07)}
+  .header-phone svg{width:20px;height:20px}
+}
+
+/* consultation button inside the mobile menu */
+.nav-cta{display:none}
+@media(max-width:860px){
+  .nav.open .nav-cta{display:block;width:100%;padding:.8rem 0 .4rem}
+  .nav.open .nav-cta .btn{width:100%;justify-content:center;padding:.95rem 1.4rem;color:#fff;font-weight:600}
+  .nav.open .nav-cta .btn:hover{color:#fff}
+}
+
+/* tablet: keep the three service cards side by side instead of three 1000px-tall photos */
+@media(min-width:561px) and (max-width:860px){
+  .card-grid-3{gap:1rem}
+  .svc-card .body{padding:1.1rem 1rem 1.3rem}
+}
+
+/* gallery with a single project: centre it under the centred heading */
+.pcard-grid:has(> .pcard:only-child){grid-template-columns:minmax(0,560px);justify-content:center}
+
+/* About "Our Story": text and photo top-aligned; photo cropped square and kept in view beside the long text */
+@media(min-width:861px){
+  .split.split-top{align-items:start}
+  .split-top .split-media{position:sticky;top:130px}
+  .split-top .split-media img{aspect-ratio:1/1;object-fit:cover;object-position:50% 40%}
+}
+
+/* contact form: visible field labels */
+.field-label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:.35rem}
