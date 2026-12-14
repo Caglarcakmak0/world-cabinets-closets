@@ -324,6 +324,7 @@ textarea.form-field{min-height:120px;resize:vertical}
   .cards-overlap{margin-top:-50px}
   .split,.tl-item,.tl-item.reverse{grid-template-columns:1fr;gap:1.8rem}
   .split.reverse .split-media,.tl-item.reverse .tl-media{order:0}
+  .pill-row{justify-content:center}
   .contact-info-bar{grid-template-columns:1fr 1fr}
   .ci:nth-child(2){border-right:0}
   .ci{border-bottom:1px solid var(--line-2)}

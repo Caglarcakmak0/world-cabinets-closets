@@ -1,0 +1,9 @@
+service: kids-closets
+number: 2
+city: "Vienna"
+state: "Virginia"
+title: "Project - Vienna, Virginia"
+cover: "../../assets/projects/kids/project-02-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/kids/project-02-view-01.jpg"

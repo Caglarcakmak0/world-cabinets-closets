@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const css = "\n/* AB1: plain upright ampersand instead of the Playfair Display swash glyph */\n.amp{font-family:\"DM Serif Display Amp\",var(--serif);font-weight:400}\n/* AB2: keep \"Built on Craftsmanship, Design, and Trust\" on one line at desktop widths */\n@media (min-width:900px){\n  .head-oneline{white-space:nowrap;font-size:clamp(1.5rem,2.35vw,2.2rem)}\n  /* AB1: brand name should not break with a dangling ampersand */\n  .hero{--hero-copy-width:700px}\n  .hero h1{white-space:nowrap}\n}\n";
+---
+<BaseLayout pageType="AboutPage" title={"About World Cabinets & Closets | Fairfax, VA"} description={"Meet World Cabinets & Closets in Fairfax, VA. Learn about our approach to custom cabinetry, closets and remodeling designed around the way you live."} path="/about/" ogImage="/assets/img/about/02.jpg" ogImageAlt={"World Cabinets & Closets"} active="about">
+  <Fragment slot="head">
+    <style is:inline set:html={css}></style>
+    <link rel="preload" as="image" type="image/webp" href="/assets/img/about/02-mobile-hero.webp" media="(max-width: 480px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="/assets/img/about/02.webp" media="(width > 480px)" fetchpriority="high">
+  </Fragment>
+
+
+<!-- HERO -->
+<Hero image="img/about/02">
+  <Fragment slot="h1">World Cabinets <span class="amp">&amp;</span> Closets</Fragment>
+  <Fragment slot="sub">Custom cabinetry, closets, and remodeling designed around the way you live.</Fragment>
+  <Fragment slot="actions">
+    <a class="btn btn-primary" href="/contact/">Book Free Consultation <span class="arrow">→</span></a>
+    <a class="btn btn-outline" href="/kitchen-remodeling/">Explore Our Services</a>
+  </Fragment>
+</Hero>
+
+<!-- INTRO + MISSION/VISION/PROMISE -->
+<section class="bg-cream pad">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="head-oneline">Built on Craftsmanship, Design, and Trust</h2>
+      <hr class="divider">
+      <p>At World Cabinets &amp; Closets, we believe your home should reflect your lifestyle, your taste, and the way you live every day. With expert craftsmanship and personalized service, we deliver custom kitchen remodeling, bathroom remodeling, closets, and whole-home cabinetry solutions that combine beauty, function, and lasting quality.</p>
+    </div>
+    <div class="cards-3">
+      <article class="info-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+        <h3>Our Mission</h3>
+        <p>To transform homes with custom cabinetry and remodeling solutions that elevate everyday living.</p>
+      </article>
+      <article class="info-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Our Vision</h3>
+        <p>To be the most trusted choice for homeowners seeking exceptional design, quality, and service.</p>
+      </article>
+      <article class="info-card">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></div>
+        <h3>Our Promise</h3>
+        <p>We're committed to clear communication, quality craftsmanship, and your complete satisfaction every step of the way.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY HOMEOWNERS CHOOSE -->
+<section class="bg-white pad">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why Homeowners Choose<br>World Cabinets <span class="amp">&amp;</span> Closets</h2>
+      <hr class="divider">
+    </div>
+    <div class="features-4">
+      <div class="feature">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
+        <h3>Custom Design</h3>
+        <p>Tailored remodeling solutions that reflect your style, space, and how you live.</p>
+      </div>
+      <div class="feature">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9.5 8 12 21M14.5 8 12 21"/></svg></div>
+        <h3>Premium Finishes</h3>
+        <p>High-quality materials and finishes selected for beauty, durability, and lasting value.</p>
+      </div>
+      <div class="feature">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20M7 4v5M12 9v9M2 18h20"/></svg></div>
+        <h3>3D Planning</h3>
+        <p>See your remodel come to life before we build with detailed 3D renderings.</p>
+      </div>
+      <div class="feature">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg></div>
+        <h3>Remodeling Expertise</h3>
+        <p>Experienced team, proven process, and expert project management from start to finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="bg-cream2 pad">
+  <div class="container">
+    <div class="split split-top">
+      <div class="split-media"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/about/01-768w.webp 768w, /assets/img/about/01-1200w.webp 1200w, /assets/img/about/01.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"><img fetchpriority="low" src="/assets/img/about/01.jpg" alt="The World Cabinets &amp; Closets team" width="1920" height="1058"></picture></div>
+      <div class="split-body">
+        <p class="eyebrow">Who We Are</p>
+        <h2>Our Story</h2>
+        <hr class="divider">
+        <p>World Cabinets &amp; Closets was founded by bringing together Ashley’s passion for design and refined aesthetic vision with Ethan’s engineering expertise. Together, we create thoughtfully designed living spaces that make homes more beautiful, functional, and comfortable.</p>
+        <p>We begin every project by developing a clear understanding of our clients’ needs, lifestyles, and personal preferences. From kitchen and bathroom remodeling to custom walk-in closets and personalized storage systems, we provide solutions that seamlessly balance aesthetics, functionality, and long-term value.</p>
+        <p>Our approach is built on high-quality materials, meticulous craftsmanship, transparent communication, and dependable service. From the initial consultation and design phase through production and final installation, we manage every stage with precision and treat each project with the same care we would give to our own home.</p>
+        <p>Client feedback is an essential part of our continued growth. It allows us to refine our processes, expand our selection of materials and finishes, and provide innovative design solutions that respond to the evolving needs of modern living.</p>
+        <p>At World Cabinets &amp; Closets, we do more than renovate and organize spaces. We design distinctive interiors that enhance everyday living, improve functionality, and add lasting value to every home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR REMODELING PROCESS -->
+<section class="bg-cream pad">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Remodeling Process</h2>
+      <hr class="divider">
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Consultation</h3><p>We listen to your ideas, assess your space, and discuss your goals and budget.</p></div>
+      <div class="step"><div class="num">02</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/></svg></div><h3>Design</h3><p>We create a custom design and 3D renderings that fit your style and needs.</p></div>
+      <div class="step"><div class="num">03</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></div><h3>Estimate</h3><p>We provide a detailed, transparent estimate so you know what to expect.</p></div>
+      <div class="step"><div class="num">04</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><h3>Material Selection</h3><p>Choose from premium materials, finishes, hardware, and fixtures.</p></div>
+      <div class="step"><div class="num">05</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-7 7 2 2 7-7a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2z"/></svg></div><h3>Installation</h3><p>We finalize the plan, schedule the project, and prepare for a smooth installation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<CtaBand image="img/about/02" h2={"Let's Create a Space Designed Around You"} text={"From kitchens and bathrooms to closets and entire homes, we're here to bring your vision to life."} button={"Book a Free Consultation"} href="/contact/" />
+
+<!-- FOOTER -->
+</BaseLayout>

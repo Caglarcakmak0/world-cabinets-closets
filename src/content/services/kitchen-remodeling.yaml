@@ -1,0 +1,45 @@
+slug: kitchen-remodeling
+name: "Kitchen Remodeling"
+title: "Kitchen Remodeling in Fairfax, VA | World Cabinets & Closets"
+description: "Kitchen remodeling and custom cabinets in Fairfax, VA. Explore layouts, storage and project photos from World Cabinets & Closets. Book a free consultation."
+ogImage: "/assets/img/kitchen/01.jpg"
+ogImageAlt: "Kitchen Remodeling & Custom Cabinets in Fairfax, VA"
+serviceName: "Kitchen Remodeling & Custom Cabinets in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/kitchen/01"
+  h1: "Kitchen Remodeling <span class=\"amp\">&amp;</span> Custom Cabinets in Fairfax, VA"
+  sub: "Create a kitchen that feels beautiful, functions effortlessly, and reflects the way you live. At World Cabinets &amp; Closets, we bring together thoughtful layouts, custom cabinetry, smart storage, and carefully selected finishes to make your kitchen feel truly yours."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Kitchen Solutions"
+  h2: "Kitchens That Work Beautifully."
+  paragraphs:
+    - "Every kitchen is different, and so is the way your family lives. We design and build custom kitchens and cabinetry that maximize storage, improve function, and create a beautiful centerpiece for your home."
+  pills:
+    - "Custom Cabinet Design"
+    - "Maximized Storage"
+    - "Premium Materials"
+    - "Professional Installation"
+  image:
+    base: "img/kitchen/02"
+    alt: "Custom kitchen design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates kitchen layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/kitchen/07"
+  h2: "Ready to Transform Your Kitchen?"
+  text: "Let's create a kitchen that's beautiful, functional, and built around the way you live."
+  button: "Get Started Today"

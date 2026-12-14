@@ -1,0 +1,117 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectGallery from '../components/gallery/ProjectGallery.astro';
+import Hero from '../components/sections/Hero.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { SITE_URL, BUSINESS_NAME } from '../consts';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((entry) => ({ params: { service: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const s = entry.data;
+const path = `/${s.slug}/`;
+const url = `${SITE_URL}${path}`;
+
+const pillIcons = [
+  '<path d="M3 3h18v18H3zM3 9h18M9 3v18"/>',
+  '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h18M12 7h.01M12 17h.01"/>',
+  '<path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/>',
+  '<path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>',
+];
+const featureIcons = [
+  '<path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/>',
+  '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-7 7 2 2 7-7a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2z"/>',
+  '<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>',
+  '<path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/>',
+];
+
+const img = s.intro.image;
+const picSizes = '(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px';
+
+const graph = [
+  {
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    url,
+    name: s.serviceName,
+    description: s.description,
+    provider: { '@id': `${SITE_URL}/#business` },
+    areaServed: { '@type': 'City', name: s.areaServed },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/#services` },
+      { '@type': 'ListItem', position: 3, name: s.name, item: url },
+    ],
+  },
+];
+---
+<BaseLayout title={s.title} description={s.description} path={path} ogImage={s.ogImage} ogImageAlt={s.ogImageAlt} active="services" graph={graph}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" href={`/assets/${s.hero.image}-mobile-hero.webp`} media="(max-width: 480px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href={`/assets/${s.hero.image}.webp`} media="(width > 480px)" fetchpriority="high">
+  </Fragment>
+
+<!-- HERO -->
+<Hero image={s.hero.image}>
+  <Fragment slot="breadcrumb"><a href="/">Home</a> / <a href="/#services">Services</a> / <span>{s.name}</span></Fragment>
+  <Fragment slot="h1"><Fragment set:html={s.hero.h1} /></Fragment>
+  <Fragment slot="sub"><Fragment set:html={s.hero.sub} /></Fragment>
+  <a slot="actions" class="btn btn-primary" href="/contact/"><Fragment set:html={s.hero.cta} /> <span class="arrow">→</span></a>
+</Hero>
+
+<!-- INTRO / FEATURE -->
+<section class="bg-cream pad">
+  <div class="container">
+    <div class="split">
+      <div class="split-body">
+        <p class="eyebrow" set:html={s.intro.eyebrow} />
+        <h2 set:html={s.intro.h2} />
+        {s.intro.paragraphs.map((p) => <p set:html={p} />)}
+        {s.intro.pills && (
+          <div class="pill-row">
+            {s.intro.pills.map((text, i) => (
+              <div class="pill"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" set:html={pillIcons[i]} /></span><span set:html={text} /></div>
+            ))}
+          </div>
+        )}
+        {s.intro.cta && <a class="btn btn-navy" href="/contact/"><Fragment set:html={s.intro.cta} /> <span class="arrow">→</span></a>}
+      </div>
+      <div class="split-media"><picture class="optimized-picture"><source type="image/webp" srcset={`/assets/${img.base}-768w.webp 768w, /assets/${img.base}-1200w.webp 1200w, /assets/${img.base}.webp 1920w`} sizes={picSizes}><img fetchpriority="low" src={`/assets/${img.base}.jpg`} alt={img.alt} width={img.width} height={img.height}></picture></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT GALLERY -->
+<ProjectGallery service={s.slug} />
+
+{s.difference && (
+<section class="bg-cream2 pad">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" set:html={s.difference.eyebrow} />
+      <h2 set:html={s.difference.h2} />
+    </div>
+    <div class="features-4">
+      {s.difference.features.map((f, i) => (
+        <div class="feature">
+          <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" set:html={featureIcons[i]} /></div>
+          <h3 set:html={f.title} />
+          <p set:html={f.text} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+)}
+
+<!-- CTA -->
+<CtaBand image={s.cta.image} h2={s.cta.h2} text={s.cta.text} button={s.cta.button} />
+</BaseLayout>

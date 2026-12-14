@@ -1,0 +1,35 @@
+service: kitchen-remodeling
+number: 1
+city: "Ashburn"
+state: "Virginia"
+title: "Project - Ashburn, Virginia"
+cover: "../../assets/projects/kitchen/project-01-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/kitchen/project-01-before-01.jpg"
+    after: "../../assets/projects/kitchen/project-01-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-01-before-02.jpg"
+    after: "../../assets/projects/kitchen/project-01-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-01-before-03.jpg"
+    after: "../../assets/projects/kitchen/project-01-after-03.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-01-before-04.jpg"
+    after: "../../assets/projects/kitchen/project-01-after-04.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-01-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-01-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-01-view-03.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-01-view-04.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-01-view-05.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-01-view-06.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-01-view-07.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-01-view-08.jpg"

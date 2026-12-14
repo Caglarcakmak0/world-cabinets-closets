@@ -1,0 +1,16 @@
+service: walk-in-closets
+number: 6
+city: "Fairfax"
+state: "Virginia"
+title: "Project - Fairfax, Virginia"
+cover: "../../assets/projects/walk-in/project-06-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/walk-in/project-06-before-01.jpg"
+    after: "../../assets/projects/walk-in/project-06-after-01.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-06-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-06-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-06-view-03.jpg"

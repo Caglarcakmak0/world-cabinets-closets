@@ -1,0 +1,10 @@
+service: tv-center
+number: 2
+city: "Fairfax"
+state: "Virginia"
+title: "Project - Fairfax, Virginia"
+cover: "../../assets/projects/tv-center/project-02-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/tv-center/project-02-before-01.jpg"
+    after: "../../assets/projects/tv-center/project-02-after-01.jpg"

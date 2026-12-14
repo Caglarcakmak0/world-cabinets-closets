@@ -1,0 +1,11 @@
+service: walk-in-closets
+number: 3
+city: "Ashburn"
+state: "Virginia"
+title: "Project - Ashburn, Virginia"
+cover: "../../assets/projects/walk-in/project-03-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/walk-in/project-03-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-03-view-02.jpg"

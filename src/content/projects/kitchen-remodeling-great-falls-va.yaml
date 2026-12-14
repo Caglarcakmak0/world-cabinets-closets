@@ -1,0 +1,10 @@
+service: kitchen-remodeling
+number: 4
+city: "Great Falls"
+state: "Virginia"
+title: "Project - Great Falls, Virginia"
+cover: "../../assets/projects/kitchen/project-04-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/kitchen/project-04-before-01.jpg"
+    after: "../../assets/projects/kitchen/project-04-after-01.jpg"

@@ -1,0 +1,15 @@
+service: walk-in-closets
+number: 10
+city: "Manassas"
+state: "Virginia"
+title: "Project - Manassas, Virginia"
+cover: "../../assets/projects/walk-in/project-10-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/walk-in/project-10-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-10-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-10-view-03.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-10-view-04.jpg"

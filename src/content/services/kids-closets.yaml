@@ -1,0 +1,45 @@
+slug: kids-closets
+name: "Kids' Closets"
+title: "Kids’ Closets in Fairfax, VA | World Cabinets & Closets"
+description: "Custom kids’ closets in Fairfax, VA for clothes, toys and everyday essentials. Explore storage ideas and project photos from World Cabinets & Closets."
+ogImage: "/assets/img/kids-closet/01.jpg"
+ogImageAlt: "Custom Kids’ Closets in Fairfax, VA"
+serviceName: "Custom Kids’ Closets in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/kids-closet/01"
+  h1: "Custom Kids’ Closets in Fairfax, VA"
+  sub: "Make daily routines simpler with a closet designed for your child’s belongings and your family’s needs. Our custom kids’ closets balance easy-to-use storage, a clean look, and flexible organization as clothes, toys, and everyday essentials change over time."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Designed for Every Stage"
+  h2: "Smart Storage That Grows With Them."
+  paragraphs:
+    - "Our kids' storage solutions are built to adapt, from tiny tots to teens and beyond. Every detail is designed with safety, durability, and imagination in mind."
+  pills:
+    - "Safe &amp; Durable"
+    - "Grows With Them"
+    - "Custom Design"
+    - "Smart Storage"
+  image:
+    base: "img/kids-closet/02"
+    alt: "Custom kids' storage design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates kitchen layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/kids-closet/01"
+  h2: "Ready to Transform Your Child's Space?"
+  text: "Let's create a space that's beautiful, functional, and built to grow with your child."
+  button: "Get Started Today"

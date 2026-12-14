@@ -1,0 +1,10 @@
+service: reach-in-closets
+number: 1
+city: "Arlington"
+state: "Virginia"
+title: "Project - Arlington, Virginia"
+cover: "../../assets/projects/reach-in/project-01-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/reach-in/project-01-before-01.jpg"
+    after: "../../assets/projects/reach-in/project-01-after-01.jpg"

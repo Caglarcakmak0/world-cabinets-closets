@@ -1,0 +1,45 @@
+slug: mudrooms
+name: "Mudrooms"
+title: "Mudroom Cabinets in Fairfax, VA | World Cabinets & Closets"
+description: "Custom mudroom cabinets and entryway storage in Fairfax, VA. Explore benches, cubbies and storage projects for everyday essentials with World Cabinets & Closets."
+ogImage: "/assets/img/mudroom/01.jpg"
+ogImageAlt: "Custom Mudroom Cabinets & Entryway Storage in Fairfax, VA"
+serviceName: "Custom Mudroom Cabinets & Entryway Storage in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/mudroom/01"
+  h1: "Custom Mudroom Cabinets <span class=\"amp\">&amp;</span> Entryway Storage in Fairfax, VA"
+  sub: "Give everyday essentials a dedicated place right where you need them. Our custom mudroom and entryway storage designs bring together cabinetry, benches, cubbies, and organized spaces for shoes, bags, outerwear, and family routines."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Solutions"
+  h2: "A Place for Everything."
+  paragraphs:
+    - "From coats and shoes to backpacks and pet supplies, we design custom mudrooms that maximize every inch and keep clutter out of sight."
+  pills:
+    - "Personalized Design"
+    - "Maximized Storage"
+    - "Durable Materials"
+    - "Flawless Installation"
+  image:
+    base: "img/mudroom/02"
+    alt: "Custom mudroom design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates mudroom layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/mudroom/04"
+  h2: "Ready to Transform Your Mudroom?"
+  text: "Smart storage, beautiful design, and a space built for the way you live every day."
+  button: "Get Started Today"

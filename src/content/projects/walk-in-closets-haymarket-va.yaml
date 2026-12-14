@@ -1,0 +1,19 @@
+service: walk-in-closets
+number: 9
+city: "Haymarket"
+state: "Virginia"
+title: "Project - Haymarket, Virginia"
+cover: "../../assets/projects/walk-in/project-09-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/walk-in/project-09-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-09-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-09-view-03.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-09-view-04.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-09-view-05.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-09-view-06.jpg"

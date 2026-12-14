@@ -1,0 +1,16 @@
+service: bathroom-remodeling
+number: 1
+city: "Centreville"
+state: "Virginia"
+title: "Project - Centreville, Virginia"
+cover: "../../assets/projects/bathroom/project-01-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/bathroom/project-01-before-01.jpg"
+    after: "../../assets/projects/bathroom/project-01-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/bathroom/project-01-before-02.jpg"
+    after: "../../assets/projects/bathroom/project-01-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/bathroom/project-01-before-03.jpg"
+    after: "../../assets/projects/bathroom/project-01-after-03.jpg"

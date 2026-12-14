@@ -1,0 +1,45 @@
+slug: custom-pantries
+name: "Custom Pantries"
+title: "Custom Pantries in Fairfax, VA | World Cabinets & Closets"
+description: "Custom pantry cabinets and storage in Fairfax, VA for groceries, appliances and everyday essentials. Explore pantry projects from World Cabinets & Closets."
+ogImage: "/assets/img/pantry/01.jpg"
+ogImageAlt: "Custom Pantry Cabinets & Storage in Fairfax, VA"
+serviceName: "Custom Pantry Cabinets & Storage in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/pantry/01"
+  h1: "Custom Pantry Cabinets <span class=\"amp\">&amp;</span> Storage in Fairfax, VA"
+  sub: "A thoughtfully designed pantry makes your kitchen easier to enjoy. World Cabinets &amp; Closets creates custom pantry storage that brings groceries, small appliances, serving pieces, and everyday essentials into one organized and accessible space."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Solutions"
+  h2: "Pantries That Fit Your Life."
+  paragraphs:
+    - "Every home is different, and so are your storage needs. We design and build custom pantries that maximize space, improve organization, and reflect your style."
+  pills:
+    - "Personalized Design"
+    - "Smart Storage"
+    - "Premium Materials"
+    - "Flawless Installation"
+  image:
+    base: "img/pantry/02"
+    alt: "Custom pantry design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates pantry layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/pantry/01"
+  h2: "Ready to Transform Your Pantry?"
+  text: "Let's create a space that's as beautiful as it is functional."
+  button: "Get Started Today"

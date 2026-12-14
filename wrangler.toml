@@ -1,0 +1,7 @@
+name = "world-cabinets"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-11-01"
+
+[vars]
+TO_EMAIL = "info@worldcabinetsandclosets.com"
+FROM_EMAIL = "World Cabinets Website <form@worldcabinetsandclosets.com>"

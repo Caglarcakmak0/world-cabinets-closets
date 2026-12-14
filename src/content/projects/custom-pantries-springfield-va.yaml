@@ -1,0 +1,13 @@
+service: custom-pantries
+number: 2
+city: "Springfield"
+state: "Virginia"
+title: "Project - Springfield, Virginia"
+cover: "../../assets/projects/pantry/project-02-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/pantry/project-02-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/pantry/project-02-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/pantry/project-02-view-03.jpg"

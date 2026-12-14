@@ -1,0 +1,10 @@
+service: reach-in-closets
+number: 3
+city: "Falls Church"
+state: "Virginia"
+title: "Project - Falls Church, Virginia"
+cover: "../../assets/projects/reach-in/project-03-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/reach-in/project-03-before-01.jpg"
+    after: "../../assets/projects/reach-in/project-03-after-01.jpg"

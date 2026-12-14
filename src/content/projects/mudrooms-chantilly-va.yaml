@@ -1,0 +1,9 @@
+service: mudrooms
+number: 1
+city: "Chantilly"
+state: "Virginia"
+title: "Project - Chantilly, Virginia"
+cover: "../../assets/projects/mudroom/project-01-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/mudroom/project-01-view-01.jpg"

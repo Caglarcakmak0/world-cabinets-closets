@@ -1,0 +1,10 @@
+service: home-libraries
+number: 1
+city: "McLean"
+state: "Virginia"
+title: "Project - McLean, Virginia"
+cover: "../../assets/projects/library/project-01-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/library/project-01-before-01.jpg"
+    after: "../../assets/projects/library/project-01-after-01.jpg"

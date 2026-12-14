@@ -1,0 +1,10 @@
+service: kitchen-remodeling
+number: 2
+city: "Chantilly"
+state: "Virginia"
+title: "Project - Chantilly, Virginia"
+cover: "../../assets/projects/kitchen/project-02-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/kitchen/project-02-before-01.jpg"
+    after: "../../assets/projects/kitchen/project-02-after-01.jpg"

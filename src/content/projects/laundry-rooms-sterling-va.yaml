@@ -1,0 +1,18 @@
+service: laundry-rooms
+number: 2
+city: "Sterling"
+state: "Virginia"
+title: "Project - Sterling, Virginia"
+cover: "../../assets/projects/laundry/project-02-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/laundry/project-02-before-01.jpg"
+    after: "../../assets/projects/laundry/project-02-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/laundry/project-02-before-02.jpg"
+    after: "../../assets/projects/laundry/project-02-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/laundry/project-02-before-03.jpg"
+    after: "../../assets/projects/laundry/project-02-after-03.jpg"
+  - type: image
+    img: "../../assets/projects/laundry/project-02-view-01.jpg"

@@ -1,0 +1,82 @@
+---
+/**
+ * Project gallery section for one service page (ports the legacy
+ * <section id="project-gallery"> markup). Cards are static HTML with
+ * astro:assets images; the GalleryViewer island adds the lightbox and the
+ * cover hover-compare. Each card title is a real link to /projects/<id>/
+ * (crawlable, works without JS); a plain click is intercepted by the island.
+ */
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import GalleryViewer from './GalleryViewer';
+import { toViewerProject, projectMeta } from './data';
+import type { ViewerProject } from './types';
+import { SERVICES, type ServiceSlug } from '../../consts';
+
+interface Props {
+  service: ServiceSlug;
+}
+const { service } = Astro.props;
+const svc = SERVICES.find((s) => s.slug === service)!;
+
+const entries = (await getCollection('projects'))
+  .filter((e) => e.data.service === service)
+  .sort((a, b) => a.data.number - b.data.number);
+
+const viewer: Record<string, ViewerProject> = {};
+for (const e of entries) viewer[e.id] = await toViewerProject(e.id, e.data);
+
+const SIZES = '(max-width: 560px) calc(100vw - 48px), (max-width: 860px) calc((100vw - 72px) / 2), 368px';
+const WIDTHS = [368, 736, 1100];
+---
+{entries.length > 0 && (
+<section class="bg-white pad" id="project-gallery">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Our Work</p>
+      <h2>Project Gallery</h2>
+      <p>Select a project to browse its photos and slide between before and after.</p>
+    </div>
+    <ul class="pcard-grid" role="list">
+      {entries.map((e) => {
+        const first = e.data.slides[0];
+        const hasCmp = first?.type === 'compare';
+        const alt = `${svc.name} project in ${e.data.city}, ${e.data.state}`;
+        return (
+          <li class="pcard">
+            {hasCmp ? (
+              <div class="pcard-media pcard-cmp">
+                <Picture src={first.before} formats={['avif']} fallbackFormat="webp" widths={WIDTHS} sizes={SIZES} alt="" loading="lazy" decoding="async" />
+                <div class="pcard-after">
+                  <Picture src={first.after} formats={['avif']} fallbackFormat="webp" widths={WIDTHS} sizes={SIZES} alt={alt} loading="lazy" decoding="async" />
+                </div>
+                <span class="pcard-line" aria-hidden="true"></span>
+                <span class="cmp-tag cmp-tag-before" aria-hidden="true">Before</span>
+                <span class="cmp-tag cmp-tag-after" aria-hidden="true">After</span>
+              </div>
+            ) : (
+              <div class="pcard-media">
+                <Picture src={e.data.cover} formats={['avif']} fallbackFormat="webp" widths={WIDTHS} sizes={SIZES} alt={alt} loading="lazy" decoding="async" />
+              </div>
+            )}
+            <div class="pcard-body">
+              <h3 class="pcard-title"><a class="pcard-open" href={`/projects/${e.id}/`} data-project={e.id}>{e.data.title}</a></h3>
+              <p class="pcard-meta">{projectMeta(e.data.slides)}</p>
+              <span class="pcard-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <GalleryViewer client:idle projects={viewer} />
+  </div>
+</section>
+)}
+<style>
+  /* The title is a link now (was a <button>): keep the legacy look. */
+  .pcard-open { text-decoration: none; }
+  .pcard-open:focus-visible { outline: none; }
+  /* While the split follows the mouse, use a centred resize cursor so the line
+     sits under the middle of the cursor (the hand's hotspot is its fingertip). */
+  :global(.pcard:has(.pcard-cmp.is-comparing) .pcard-open::after) { cursor: ew-resize; }
+</style>

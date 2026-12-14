@@ -1,0 +1,10 @@
+service: walk-in-closets
+number: 5
+city: "Chantilly"
+state: "Virginia"
+title: "Project - Chantilly, Virginia"
+cover: "../../assets/projects/walk-in/project-05-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/walk-in/project-05-before-01.jpg"
+    after: "../../assets/projects/walk-in/project-05-after-01.jpg"

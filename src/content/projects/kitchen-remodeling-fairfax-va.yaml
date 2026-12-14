@@ -1,0 +1,29 @@
+service: kitchen-remodeling
+number: 3
+city: "Fairfax"
+state: "Virginia"
+title: "Project - Fairfax, Virginia"
+cover: "../../assets/projects/kitchen/project-03-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/kitchen/project-03-before-01.jpg"
+    after: "../../assets/projects/kitchen/project-03-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-03-before-02.jpg"
+    after: "../../assets/projects/kitchen/project-03-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-03-before-03.jpg"
+    after: "../../assets/projects/kitchen/project-03-after-03.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-03-before-04.jpg"
+    after: "../../assets/projects/kitchen/project-03-after-04.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-03-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-03-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-03-view-03.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-03-view-04.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-03-view-05.jpg"

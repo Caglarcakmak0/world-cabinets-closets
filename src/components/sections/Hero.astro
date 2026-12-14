@@ -1,0 +1,26 @@
+---
+/**
+ * Page hero (legacy <section class="hero">). Slots: breadcrumb (inner of the
+ * <p class="breadcrumb">, optional), h1 (inner), sub (inner), actions (inner of .hero-actions).
+ */
+interface Props {
+  /** Path under /assets/ without extension, e.g. "img/home/01". */
+  image: string;
+}
+const { image } = Astro.props;
+const bg = `--mobile-hero:url('/assets/${image}-mobile-hero.webp');background-image:url('/assets/${image}.jpg');background-image:image-set(url('/assets/${image}.webp') type('image/webp'),url('/assets/${image}.jpg') type('image/jpeg'))`;
+const hasBreadcrumb = Astro.slots.has('breadcrumb');
+---
+<section class="hero">
+  <div class="hero-bg" data-mobile-hero style={bg}></div>
+  <div class="container">
+    <div class="hero-inner">
+      {hasBreadcrumb && <p class="breadcrumb"><slot name="breadcrumb" /></p>}
+      <h1><slot name="h1" /></h1>
+      <p class="hero-sub"><slot name="sub" /></p>
+      <div class="hero-actions">
+        <slot name="actions" />
+      </div>
+    </div>
+  </div>
+</section>

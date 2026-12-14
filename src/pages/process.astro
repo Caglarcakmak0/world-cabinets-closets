@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { SITE_URL } from '../consts';
+
+const graph = [
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${SITE_URL}/process/#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Process', item: `${SITE_URL}/process/` },
+    ],
+  },
+];
+---
+<BaseLayout title={"Our Remodeling Process | World Cabinets & Closets"} description={"Explore our remodeling process, from consultation and design to material selection, installation and final walkthrough. Plan your project in Fairfax, VA."} path="/process/" ogImage="/assets/img/process/installation-hero.jpg" ogImageAlt={"Our Remodeling Process"} active="process" graph={graph}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" href="/assets/img/process/installation-hero-mobile-hero.webp" media="(max-width: 480px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="/assets/img/process/installation-hero.webp" media="(width > 480px)" fetchpriority="high">
+  </Fragment>
+
+
+<!-- HERO -->
+<Hero image="img/process/installation-hero">
+  <Fragment slot="breadcrumb"><a href="/">Home</a> / <span>Process</span></Fragment>
+  <Fragment slot="h1">Our Remodeling Process</Fragment>
+  <Fragment slot="sub">A clear, proven process designed to keep your remodeling smooth and stress-free from start to finish.</Fragment>
+  <Fragment slot="actions">
+    <a class="btn btn-primary" href="/contact/">Book a Free Consultation <span class="arrow">→</span></a>
+  </Fragment>
+</Hero>
+
+<!-- INTRO -->
+<section class="bg-cream pad-sm">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">A Seamless Experience, From Start to Finish</p>
+      <h2>How We Bring Your Remodel to Life</h2>
+      <p>Every project follows the same thoughtful, step by step process, so you always know what's next. From your first consultation to the final walkthrough, our team guides you through each stage with clear communication and expert craftsmanship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="bg-white pad">
+  <div class="container">
+    <div class="timeline">
+
+      <!-- 01 Consultation -->
+      <div class="tl-item">
+        <div class="tl-media"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/process/02-768w.webp 768w, /assets/img/process/02-1200w.webp 1200w, /assets/img/process/02.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"><img fetchpriority="low" src="/assets/img/process/02.jpg" alt="Design consultation reviewing plans and samples" width="1920" height="1440"></picture></div>
+        <div class="tl-body">
+          <span class="tl-num">01</span>
+          <h3>Consultation</h3>
+          <p>We start by getting to know you, your goals, your space, your style, and your budget. This is where the vision for your remodel begins to take shape.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Understand your needs and lifestyle</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Review your space and ideas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Discuss budget and timeline</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 02 Design -->
+      <div class="tl-item reverse">
+        <div class="tl-media"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/process/03-768w.webp 768w, /assets/img/process/03-1200w.webp 1200w, /assets/img/process/03.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"><img fetchpriority="low" src="/assets/img/process/03.jpg" alt="3D kitchen design rendering on a desktop" width="1920" height="1440"></picture></div>
+        <div class="tl-body">
+          <span class="tl-num">02</span>
+          <h3>Design</h3>
+          <p>Our designers translate your vision into a custom layout, complete with detailed 3D renderings so you can see and refine your new space before we build.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Custom layouts and cabinetry design</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Realistic 3D renderings</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 03 Estimate -->
+      <div class="tl-item">
+        <div class="tl-media"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/process/04-768w.webp 768w, /assets/img/process/04-1200w.webp 1200w, /assets/img/process/04.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"><img fetchpriority="low" src="/assets/img/process/04.jpg" alt="Reviewing and signing a project estimate" width="1920" height="1440"></picture></div>
+        <div class="tl-body">
+          <span class="tl-num">03</span>
+          <h3>Estimate</h3>
+          <p>Once the design is approved, we provide a clear, detailed, and transparent estimate with no hidden fees and no surprises. You'll know exactly what to expect.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Detailed, transparent pricing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Clear scope and timeline</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 04 Material Selection -->
+      <div class="tl-item reverse">
+        <div class="tl-media"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/process/05-768w.webp 768w, /assets/img/process/05-1200w.webp 1200w, /assets/img/process/05.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"><img fetchpriority="low" src="/assets/img/process/05.jpg" alt="Cabinet door, hardware, and tile material samples" width="1920" height="1440"></picture></div>
+        <div class="tl-body">
+          <span class="tl-num">04</span>
+          <h3>Material Selection</h3>
+          <p>Together we choose the finishes, hardware, countertops, and fixtures that bring your design to life, guided by our team to balance beauty, durability, and value.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Cabinet finishes and hardware</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Countertops, tile, and fixtures</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 05 Installation -->
+      <div class="tl-item">
+        <div class="tl-media"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/process/07-768w.webp 768w, /assets/img/process/07-1200w.webp 1200w, /assets/img/process/07.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"><img fetchpriority="low" src="/assets/img/process/07.jpg" alt="Craftsman installing custom cabinetry" width="1920" height="1440"></picture></div>
+        <div class="tl-body">
+          <span class="tl-num">05</span>
+          <h3>Installation</h3>
+          <p>Our skilled craftsmen build and install everything with care and precision, keeping your project on schedule and your home respected every step of the way.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Expert, precise craftsmanship</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Clean, on-schedule installation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 06 Final Walkthrough -->
+      <div class="tl-item reverse">
+        <div class="tl-media"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/process/06-768w.webp 768w, /assets/img/process/06-1200w.webp 1200w, /assets/img/process/06.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"><img fetchpriority="low" src="/assets/img/process/06.jpg" alt="Completed luxury kitchen remodel" width="1920" height="1440"></picture></div>
+        <div class="tl-body">
+          <span class="tl-num">06</span>
+          <h3>Final Walkthrough</h3>
+          <p>We walk through the finished space together to make sure every detail meets our standards and yours. Your complete satisfaction is how we measure success.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>Your satisfaction, guaranteed</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<CtaBand image="img/process/01" h2={"Ready to Start Your Remodeling Journey?"} text={"Book your free consultation today and let’s bring your home projects to life."}>
+  <Fragment slot="actions">
+    <a class="btn btn-primary" href="/contact/">Book a Free Consultation <span class="arrow">→</span></a>
+    <a class="btn btn-outline" href="/portfolio/">See Our Work <span class="arrow">→</span></a>
+  </Fragment>
+</CtaBand>
+
+<!-- FOOTER -->
+</BaseLayout>

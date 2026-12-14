@@ -1,0 +1,35 @@
+---
+/**
+ * Home page "PROJECT VIDEOS" section. Markup is 1:1 with legacy; behaviour comes
+ * from /assets/js/videos.js (loaded by the page's scripts slot).
+ */
+import videos from './videos.json';
+---
+<!-- PROJECT VIDEOS -->
+<section class="bg-white pad" id="project-videos" aria-labelledby="video-heading">
+  <div class="container">
+    <div class="section-head"><h2 id="video-heading">Our Projects and Client Experiences</h2></div>
+    <div class="video-controls">
+      <p>Explore our videos and Shorts. Swipe or use the arrows to see more.</p>
+      <div>
+        <button class="btn btn-ghost" type="button" data-video-direction="-1" aria-label="Previous videos" aria-controls="video-track">←</button>
+        <button class="btn btn-ghost" type="button" data-video-direction="1" aria-label="Next videos" aria-controls="video-track">→</button>
+      </div>
+    </div>
+    <div class="video-grid" id="video-track" tabindex="0" role="region" aria-label="Project videos and Shorts">
+      {videos.map((v) => (
+        <article class="video-card">
+          <div class="video-preview">
+            <button class="video-play" type="button" data-video={v.id} aria-label={`Play ${v.label}`}>
+              <img fetchpriority="low" src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360">
+              <span class="video-play-icon" aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <p class="eyebrow">{v.kind}</p>
+          <h3>{v.title}</h3>
+          <a href={v.href} target="_blank" rel="noopener">Watch on YouTube</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

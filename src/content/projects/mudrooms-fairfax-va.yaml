@@ -1,0 +1,9 @@
+service: mudrooms
+number: 2
+city: "Fairfax"
+state: "Virginia"
+title: "Project - Fairfax, Virginia"
+cover: "../../assets/projects/mudroom/project-02-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/mudroom/project-02-view-01.jpg"

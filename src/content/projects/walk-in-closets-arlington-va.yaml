@@ -1,0 +1,13 @@
+service: walk-in-closets
+number: 2
+city: "Arlington"
+state: "Virginia"
+title: "Project - Arlington, Virginia"
+cover: "../../assets/projects/walk-in/project-02-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/walk-in/project-02-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-02-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-02-view-03.jpg"

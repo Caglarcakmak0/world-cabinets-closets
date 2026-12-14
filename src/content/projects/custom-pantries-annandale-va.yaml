@@ -1,0 +1,14 @@
+service: custom-pantries
+number: 1
+city: "Annandale"
+state: "Virginia"
+title: "Project - Annandale, Virginia"
+cover: "../../assets/projects/pantry/project-01-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/pantry/project-01-before-01.jpg"
+    after: "../../assets/projects/pantry/project-01-after-01.jpg"
+  - type: image
+    img: "../../assets/projects/pantry/project-01-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/pantry/project-01-view-02.jpg"

@@ -1,0 +1,16 @@
+service: kitchen-remodeling
+number: 5
+city: "Oakton"
+state: "Virginia"
+title: "Project - Oakton, Virginia"
+cover: "../../assets/projects/kitchen/project-05-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/kitchen/project-05-before-01.jpg"
+    after: "../../assets/projects/kitchen/project-05-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-05-before-02.jpg"
+    after: "../../assets/projects/kitchen/project-05-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-05-before-03.jpg"
+    after: "../../assets/projects/kitchen/project-05-after-03.jpg"

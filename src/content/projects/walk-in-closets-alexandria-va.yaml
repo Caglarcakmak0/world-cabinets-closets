@@ -1,0 +1,15 @@
+service: walk-in-closets
+number: 1
+city: "Alexandria"
+state: "Virginia"
+title: "Project - Alexandria, Virginia"
+cover: "../../assets/projects/walk-in/project-01-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/walk-in/project-01-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-01-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-01-view-03.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-01-view-04.jpg"

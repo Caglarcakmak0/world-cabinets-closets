@@ -1,0 +1,12 @@
+service: laundry-rooms
+number: 1
+city: "Fairfax Station"
+state: "Virginia"
+title: "Project - Fairfax Station, Virginia"
+cover: "../../assets/projects/laundry/project-01-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/laundry/project-01-before-01.jpg"
+    after: "../../assets/projects/laundry/project-01-after-01.jpg"
+  - type: image
+    img: "../../assets/projects/laundry/project-01-view-01.jpg"

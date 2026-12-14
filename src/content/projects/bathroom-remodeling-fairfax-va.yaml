@@ -1,0 +1,11 @@
+service: bathroom-remodeling
+number: 3
+city: "Fairfax"
+state: "Virginia"
+title: "Project - Fairfax, Virginia"
+cover: "../../assets/projects/bathroom/project-03-view-01.jpg"
+slides:
+  - type: image
+    img: "../../assets/projects/bathroom/project-03-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/bathroom/project-03-view-02.jpg"

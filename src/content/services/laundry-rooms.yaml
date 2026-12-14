@@ -1,0 +1,45 @@
+slug: laundry-rooms
+name: "Laundry Rooms"
+title: "Laundry Room Cabinets in Fairfax, VA | World Cabinets & Closets"
+description: "Custom laundry room cabinets in Fairfax, VA with storage for supplies, sorting and folding. Explore laundry room projects from World Cabinets & Closets."
+ogImage: "/assets/img/laundry-room/01.jpg"
+ogImageAlt: "Custom Laundry Room Cabinets in Fairfax, VA"
+serviceName: "Custom Laundry Room Cabinets in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/laundry-room/01"
+  h1: "Custom Laundry Room Cabinets in Fairfax, VA"
+  sub: "Turn a hardworking room into a space that feels organized and considered. We design custom laundry room cabinetry around the tasks you do most, helping you create room for supplies, sorting, folding, and keeping essentials neatly stored."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Solutions"
+  h2: "Laundry Rooms That Simplify Your Life."
+  paragraphs:
+    - "From sorting and storing to folding and cleaning, we design laundry rooms that make every task easier and keep your home beautifully organized."
+  pills:
+    - "Smart Storage"
+    - "Durable Materials"
+    - "Functional Design"
+    - "Easy Maintenance"
+  image:
+    base: "img/laundry-room/03"
+    alt: "Custom laundry room design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates laundry room layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/laundry-room/08"
+  h2: "Ready to Transform Your Laundry Room?"
+  text: "Let's create a laundry room that's beautiful, functional, and built around the way you live."
+  button: "Get Started Today"

@@ -1,0 +1,24 @@
+service: bathroom-remodeling
+number: 2
+city: "Clifton"
+state: "Virginia"
+title: "Project - Clifton, Virginia"
+cover: "../../assets/projects/bathroom/project-02-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/bathroom/project-02-before-01.jpg"
+    after: "../../assets/projects/bathroom/project-02-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/bathroom/project-02-before-02.jpg"
+    after: "../../assets/projects/bathroom/project-02-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/bathroom/project-02-before-03.jpg"
+    after: "../../assets/projects/bathroom/project-02-after-03.jpg"
+  - type: compare
+    before: "../../assets/projects/bathroom/project-02-before-04.jpg"
+    after: "../../assets/projects/bathroom/project-02-after-04.jpg"
+  - type: compare
+    before: "../../assets/projects/bathroom/project-02-before-05.jpg"
+    after: "../../assets/projects/bathroom/project-02-after-05.jpg"
+  - type: image
+    img: "../../assets/projects/bathroom/project-02-view-01.jpg"

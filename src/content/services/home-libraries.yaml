@@ -1,0 +1,45 @@
+slug: home-libraries
+name: "Home Libraries"
+title: "Home Libraries in Fairfax, VA | World Cabinets & Closets"
+description: "Custom home libraries and built-in bookcases in Fairfax, VA. Explore shelving and display storage projects designed by World Cabinets & Closets."
+ogImage: "/assets/img/library/01.jpg"
+ogImageAlt: "Custom Home Libraries & Built-In Bookcases in Fairfax, VA"
+serviceName: "Custom Home Libraries & Built-In Bookcases in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/library/01"
+  h1: "Custom Home Libraries <span class=\"amp\">&amp;</span> Built-In Bookcases in Fairfax, VA"
+  sub: "Give your favorite books, meaningful objects, and collections a space of their own. World Cabinets &amp; Closets designs custom home libraries and built-in bookcases that bring warmth, character, and beautifully organized display space to your home."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Solutions"
+  h2: "Libraries That Elevate Your Space."
+  paragraphs:
+    - "From modern minimalism to classic elegance, we design custom libraries that reflect your style and support the way you live, work, and relax."
+  pills:
+    - "Personalized Design"
+    - "Maximized Storage"
+    - "Premium Materials"
+    - "Flawless Installation"
+  image:
+    base: "img/library/02"
+    alt: "Custom library design"
+    width: 1920
+    height: 1080
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates functional layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From concept to completion, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every detail is custom-built to fit your life, not the other way around."
+cta:
+  image: "img/library/03"
+  h2: "Ready to Create Your Dream Library?"
+  text: "Let's design a space that inspires, organizes, and elevates your everyday."
+  button: "Get Started Today"

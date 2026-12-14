@@ -1,0 +1,10 @@
+service: reach-in-closets
+number: 2
+city: "Fairfax"
+state: "Virginia"
+title: "Project - Fairfax, Virginia"
+cover: "../../assets/projects/reach-in/project-02-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/reach-in/project-02-before-01.jpg"
+    after: "../../assets/projects/reach-in/project-02-after-01.jpg"

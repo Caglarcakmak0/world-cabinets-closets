@@ -1,0 +1,45 @@
+slug: tv-center
+name: "TV Center"
+title: "TV Centers & Media Walls in Fairfax, VA | World Cabinets & Closets"
+description: "Custom TV centers and media walls in Fairfax, VA. Explore cabinetry, display space and media storage projects from World Cabinets & Closets."
+ogImage: "/assets/img/tv-center/01.jpg"
+ogImageAlt: "Custom TV Centers & Media Walls in Fairfax, VA"
+serviceName: "Custom TV Centers & Media Walls in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/tv-center/01"
+  h1: "Custom TV Centers <span class=\"amp\">&amp;</span> Media Walls in Fairfax, VA"
+  sub: "Make your living area feel more organized and intentional with a custom TV center. We create tailored TV cabinetry and media walls that bring together practical storage, display space, and a polished focal point for the room."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Solutions"
+  h2: "TV Centers That Elevate Every Moment."
+  paragraphs:
+    - "We design TV centers that blend aesthetics with functionality, creating the perfect focal point for your living space. Every detail is planned for comfort, organization, and a premium viewing experience."
+  pills:
+    - "Personalized Design"
+    - "Smart Storage"
+    - "Premium Materials"
+    - "Flawless Installation"
+  image:
+    base: "img/tv-center/02"
+    alt: "Custom TV center design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates TV center layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/tv-center/05"
+  h2: "Ready to Transform Your Living Space?"
+  text: "Let's create a TV center that's beautiful, functional, and built for the way you live."
+  button: "Get Started Today"

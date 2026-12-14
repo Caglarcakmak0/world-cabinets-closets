@@ -1,0 +1,46 @@
+export const SITE_URL = 'https://worldcabinetsandclosets.com';
+export const BUSINESS_NAME = 'World Cabinets & Closets';
+export const PHONE_DISPLAY = '(703) 606-8033';
+export const PHONE_TEL = '+17036068033';
+export const EMAIL = 'info@worldcabinetsandclosets.com';
+export const ADDRESS = {
+  street: '11202-A Lee Highway',
+  city: 'Fairfax',
+  region: 'VA',
+  regionName: 'Virginia',
+  postalCode: '22030',
+  country: 'US',
+};
+
+/**
+ * The 11 service pages. `slug` is the new URL (/<slug>/), `legacy` the old
+ * GitHub Pages file name (301-redirected), `gallery` the folder under
+ * src/assets/projects/ that holds that service's project photos.
+ */
+export const SERVICES = [
+  { slug: 'kitchen-remodeling', name: 'Kitchen Remodeling', legacy: 'Kitchen-Remodeling.html', gallery: 'kitchen' },
+  { slug: 'bathroom-remodeling', name: 'Bathroom Remodeling', legacy: 'Bathroom-Remodeling.html', gallery: 'bathroom' },
+  { slug: 'walk-in-closets', name: 'Walk-In Closets', legacy: 'Walk-In-Closets.html', gallery: 'walk-in' },
+  { slug: 'reach-in-closets', name: 'Reach-In Closets', legacy: 'Reach-In-Closets.html', gallery: 'reach-in' },
+  { slug: 'custom-pantries', name: 'Custom Pantries', legacy: 'Custom-Pantries.html', gallery: 'pantry' },
+  { slug: 'laundry-rooms', name: 'Laundry Rooms', legacy: 'Laundry-Rooms.html', gallery: 'laundry' },
+  { slug: 'mudrooms', name: 'Mudrooms', legacy: 'Mudrooms.html', gallery: 'mudroom' },
+  { slug: 'home-libraries', name: 'Home Libraries', legacy: 'Home-Libraries.html', gallery: 'library' },
+  { slug: 'tv-center', name: 'TV Center', legacy: 'TV-Center.html', gallery: 'tv-center' },
+  { slug: 'kids-closets', name: "Kids' Closets", legacy: 'Kids-Closets.html', gallery: 'kids' },
+  { slug: 'basement-remodeling', name: 'Basement Remodeling', legacy: 'Basement-Remodeling.html', gallery: 'basement' },
+] as const;
+
+export type ServiceSlug = (typeof SERVICES)[number]['slug'];
+export const SERVICE_SLUGS = SERVICES.map((s) => s.slug) as [ServiceSlug, ...ServiceSlug[]];
+
+/** Top-level pages: new path and legacy file. */
+export const PAGES = [
+  { path: '/', legacy: 'index.html' },
+  { path: '/about/', legacy: 'about.html' },
+  { path: '/contact/', legacy: 'contact.html' },
+  { path: '/portfolio/', legacy: 'portfolio.html' },
+  { path: '/process/', legacy: 'process.html' },
+] as const;
+
+export type NavKey = 'home' | 'services' | 'portfolio' | 'process' | 'about' | 'contact' | 'projects';

@@ -1,0 +1,16 @@
+service: bathroom-remodeling
+number: 4
+city: "Reston"
+state: "Virginia"
+title: "Project - Reston, Virginia"
+cover: "../../assets/projects/bathroom/project-04-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/bathroom/project-04-before-01.jpg"
+    after: "../../assets/projects/bathroom/project-04-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/bathroom/project-04-before-02.jpg"
+    after: "../../assets/projects/bathroom/project-04-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/bathroom/project-04-before-03.jpg"
+    after: "../../assets/projects/bathroom/project-04-after-03.jpg"

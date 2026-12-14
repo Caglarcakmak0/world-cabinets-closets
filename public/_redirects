@@ -1,0 +1,41 @@
+# Old GitHub Pages URLs -> new Astro URLs (exact-case, single hop)
+/index.html / 301
+/about.html /about/ 301
+/contact.html /contact/ 301
+/portfolio.html /portfolio/ 301
+/process.html /process/ 301
+/api/contact.php /contact/ 301
+
+/Kitchen-Remodeling.html /kitchen-remodeling/ 301
+/kitchen-remodeling.html /kitchen-remodeling/ 301
+/Bathroom-Remodeling.html /bathroom-remodeling/ 301
+/bathroom-remodeling.html /bathroom-remodeling/ 301
+/Walk-In-Closets.html /walk-in-closets/ 301
+/walk-in-closets.html /walk-in-closets/ 301
+/Reach-In-Closets.html /reach-in-closets/ 301
+/reach-in-closets.html /reach-in-closets/ 301
+/Custom-Pantries.html /custom-pantries/ 301
+/custom-pantries.html /custom-pantries/ 301
+/Laundry-Rooms.html /laundry-rooms/ 301
+/laundry-rooms.html /laundry-rooms/ 301
+/Mudrooms.html /mudrooms/ 301
+/mudrooms.html /mudrooms/ 301
+/Home-Libraries.html /home-libraries/ 301
+/home-libraries.html /home-libraries/ 301
+/TV-Center.html /tv-center/ 301
+/tv-center.html /tv-center/ 301
+/Kids-Closets.html /kids-closets/ 301
+/kids-closets.html /kids-closets/ 301
+/Basement-Remodeling.html /basement-remodeling/ 301
+/basement-remodeling.html /basement-remodeling/ 301
+
+/kitchen.html /kitchen-remodeling/ 301
+/bathroom.html /bathroom-remodeling/ 301
+/walk-in-closet.html /walk-in-closets/ 301
+/reach-in-closet.html /reach-in-closets/ 301
+/pantry.html /custom-pantries/ 301
+/laundry-room.html /laundry-rooms/ 301
+/mudroom.html /mudrooms/ 301
+/library.html /home-libraries/ 301
+/kids-closet.html /kids-closets/ 301
+/home-office.html /#services 301

@@ -1,0 +1,45 @@
+slug: bathroom-remodeling
+name: "Bathroom Remodeling"
+title: "Bathroom Remodeling in Fairfax, VA | World Cabinets & Closets"
+description: "Bathroom remodeling and custom vanities in Fairfax, VA. Explore renovation ideas and project photos from World Cabinets & Closets. Plan your consultation."
+ogImage: "/assets/img/bathroom/01.jpg"
+ogImageAlt: "Bathroom Remodeling & Custom Vanities in Fairfax, VA"
+serviceName: "Bathroom Remodeling & Custom Vanities in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/bathroom/01"
+  h1: "Bathroom Remodeling <span class=\"amp\">&amp;</span> Custom Vanities in Fairfax, VA"
+  sub: "Your bathroom should feel comfortable, inviting, and designed for your routine. From custom vanities to carefully coordinated renovation details, World Cabinets &amp; Closets helps homeowners create bathrooms that combine everyday function with lasting style."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Solutions"
+  h2: "Bathrooms That Elevate Everyday."
+  paragraphs:
+    - "We design and build custom vanities, linen storage, and built-ins that maximize space, reflect your style, and make your daily routine effortless."
+  pills:
+    - "Personalized Design"
+    - "Maximized Storage"
+    - "Premium Materials"
+    - "Flawless Installation"
+  image:
+    base: "img/bathroom/02"
+    alt: "Custom bathroom design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates bathroom layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/bathroom/01"
+  h2: "Ready to Transform Your Bathroom?"
+  text: "Let's create a space that's as beautiful as it is functional."
+  button: "Get Started Today"

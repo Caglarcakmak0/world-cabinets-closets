@@ -1,0 +1,45 @@
+slug: walk-in-closets
+name: "Walk-In Closets"
+title: "Walk-In Closets in Fairfax, VA | World Cabinets & Closets"
+description: "Custom walk-in closets in Fairfax, VA, designed for clothing, shoes and accessories. Explore project photos and plan your closet with World Cabinets & Closets."
+ogImage: "/assets/img/walk-in-closet/01.jpg"
+ogImageAlt: "Custom Walk-In Closets in Fairfax, VA"
+serviceName: "Custom Walk-In Closets in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/walk-in-closet/01"
+  h1: "Custom Walk-In Closets in Fairfax, VA"
+  sub: "Make room for a closet that looks as beautiful as it works. We design custom walk-in closets around your space and the way you get ready each day bringing order to clothing, shoes, accessories, and everything in between."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Closet Solutions"
+  h2: "Closets That Fit Your Life."
+  paragraphs:
+    - "Every closet is different, and so are your storage needs. We design and build custom walk-in closets that maximize space, reflect your style, and keep everything beautifully organized."
+  pills:
+    - "Personalized Design"
+    - "Maximized Storage"
+    - "Premium Materials"
+    - "Flawless Installation"
+  image:
+    base: "img/walk-in-closet/02"
+    alt: "Custom walk-in closet design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates closet layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/walk-in-closet/01"
+  h2: "Ready to Transform Your Closet?"
+  text: "Let's create a space that's as beautiful as it is functional."
+  button: "Get Started Today"

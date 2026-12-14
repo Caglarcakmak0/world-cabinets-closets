@@ -1,0 +1,30 @@
+slug: basement-remodeling
+name: "Basement Remodeling"
+title: "Basement Remodeling in Fairfax, VA | World Cabinets & Closets"
+description: "Plan basement remodeling in Fairfax, VA around your home and storage needs. Explore project photos and contact World Cabinets & Closets for a consultation."
+ogImage: "/assets/img/projects/basement/after-1.jpg"
+ogImageAlt: "Basement Remodeling in Fairfax, VA"
+serviceName: "Basement Remodeling in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/projects/basement/after-1"
+  h1: "Basement Remodeling in Fairfax, VA"
+  sub: "Make room for the way you live. Explore a basement layout that brings together comfortable living space, practical storage, and finishes that suit your home."
+  cta: "Discuss Your Basement Project"
+intro:
+  eyebrow: "Basement Remodeling"
+  h2: "More Room for Everyday Living"
+  paragraphs:
+    - "A basement can offer space to relax, spend time together, or keep everyday belongings organized. Start by considering how you want to use the room and what your existing space needs."
+    - "Discuss your ideas, layout, storage needs, and preferred finishes with our team. Your consultation is an opportunity to review the project and the next steps."
+  cta: "Plan Your Consultation"
+  image:
+    base: "img/projects/basement/after-1"
+    alt: "Finished basement interior"
+    width: 1920
+    height: 1416
+cta:
+  image: "img/projects/basement/after-1"
+  h2: "Ready to Plan Your Basement?"
+  text: "Tell us about your space and what you would like to change."
+  button: "Get Started Today"

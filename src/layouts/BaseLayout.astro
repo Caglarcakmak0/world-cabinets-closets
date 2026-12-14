@@ -1,0 +1,136 @@
+---
+/**
+ * Shared page shell. Ports the legacy <head> (meta, OG, Twitter, JSON-LD),
+ * header, footer and main.js 1:1. Page-specific <style>, preloads and extra
+ * JSON-LD go in the "head" slot. Asset paths must be absolute (/assets/...).
+ */
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL, BUSINESS_NAME, PHONE_TEL, EMAIL, ADDRESS, type NavKey } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Absolute path of the canonical URL, e.g. "/kitchen-remodeling/". Defaults to the current path. */
+  path?: string;
+  /** Absolute path or full URL of the share image. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  active?: NavKey;
+  noindex?: boolean;
+  /** schema.org type of the page node: WebPage, AboutPage, ContactPage, CollectionPage. */
+  pageType?: string;
+  /** Extra JSON-LD nodes appended to the @graph (Service, BreadcrumbList etc.). */
+  graph?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  ogImage = '/assets/img/home/04.jpg',
+  ogImageAlt = title,
+  active,
+  noindex = false,
+  pageType = 'WebPage',
+  graph = [],
+} = Astro.props;
+
+const canonical = new URL(path, SITE_URL).href;
+const ogImageUrl = new URL(ogImage, SITE_URL).href;
+
+const business = {
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${SITE_URL}/#business`,
+  name: BUSINESS_NAME,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/assets/img/logo.png`,
+  image: `${SITE_URL}/assets/img/home/04.jpg`,
+  telephone: PHONE_TEL,
+  email: EMAIL,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: ADDRESS.street,
+    addressLocality: ADDRESS.city,
+    addressRegion: ADDRESS.region,
+    postalCode: ADDRESS.postalCode,
+    addressCountry: ADDRESS.country,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:00', closes: '16:00' },
+  ],
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: BUSINESS_NAME,
+  inLanguage: 'en-US',
+  publisher: { '@id': `${SITE_URL}/#business` },
+};
+
+const breadcrumb = graph.find((n) => n['@type'] === 'BreadcrumbList' && typeof n['@id'] === 'string');
+const webpage = {
+  '@type': pageType,
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': `${SITE_URL}/#business` },
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
+  ...(breadcrumb ? { breadcrumb: { '@id': breadcrumb['@id'] } } : {}),
+};
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, website, webpage, ...graph] });
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16243d">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex, follow">}
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/assets/css/fonts.css?v=41fa102c72" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/styles.css?v=d26d3dc71f">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="canonical" href={canonical}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={BUSINESS_NAME}>
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImageUrl}>
+<meta property="og:image:alt" content={ogImageAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImageUrl}>
+<meta name="twitter:image:alt" content={ogImageAlt}>
+<script type="application/ld+json" set:html={jsonLd} />
+<slot name="head" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<Header active={active} />
+<main id="main-content" tabindex="-1">
+<slot />
+</main>
+<Footer />
+<script is:inline src="/assets/js/main.js"></script>
+<slot name="scripts" />
+</body>
+</html>

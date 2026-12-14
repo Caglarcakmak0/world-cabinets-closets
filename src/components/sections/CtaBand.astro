@@ -1,0 +1,35 @@
+---
+/**
+ * Full-bleed image CTA band (legacy <section class="cta">). Text props are trusted HTML.
+ * Pass the "actions" slot to replace the single default button (e.g. process page).
+ */
+interface Props {
+  /** Path under /assets/ without extension, e.g. "img/kitchen/07". */
+  image: string;
+  h2: string;
+  text: string;
+  button?: string;
+  href?: string;
+  h2Class?: string;
+}
+const { image, h2, text, button, href = '/contact/', h2Class } = Astro.props;
+const bg = `background-image:url('/assets/${image}.jpg');background-image:image-set(url('/assets/${image}.webp') type('image/webp'),url('/assets/${image}.jpg') type('image/jpeg'))`;
+const hasActions = Astro.slots.has('actions');
+---
+<section class="cta">
+  <div class="hero-bg" style={bg}></div>
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <hr class="divider">
+        <h2 class={h2Class} set:html={h2} />
+        <p set:html={text} />
+      </div>
+      {hasActions ? (
+        <div class="hero-actions"><slot name="actions" /></div>
+      ) : (
+        <a class="btn btn-primary" href={href}><Fragment set:html={button} /> <span class="arrow">→</span></a>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+slug: reach-in-closets
+name: "Reach-In Closets"
+title: "Reach-In Closets in Fairfax, VA | World Cabinets & Closets"
+description: "Custom reach-in closets in Fairfax, VA with shelves, drawers and hanging storage. Explore project photos and storage designs from World Cabinets & Closets."
+ogImage: "/assets/img/reach-in-closet/01.jpg"
+ogImageAlt: "Custom Reach-In Closets in Fairfax, VA"
+serviceName: "Custom Reach-In Closets in Fairfax, VA"
+areaServed: "Fairfax"
+hero:
+  image: "img/reach-in-closet/01"
+  h1: "Custom Reach-In Closets in Fairfax, VA"
+  sub: "A smaller closet can still make a big difference in your daily routine. Our custom reach-in closets turn underused space into organized storage with thoughtfully planned shelves, drawers, hanging areas, and cabinetry tailored to your home."
+  cta: "Schedule Your Consultation"
+intro:
+  eyebrow: "Custom Solutions"
+  h2: "Designed to Fit Your Space and Your Life."
+  paragraphs:
+    - "Our reach-in closets are tailored to your needs, whether you need more hanging space, shelves, drawers, or a combination of it all. We maximize every inch to keep your home organized and clutter-free."
+  pills:
+    - "Custom Fit"
+    - "Smart Storage"
+    - "Premium Materials"
+    - "Expert Installation"
+  image:
+    base: "img/reach-in-closet/02"
+    alt: "Custom reach-in closet design"
+    width: 1920
+    height: 1440
+difference:
+  eyebrow: "Why Choose Us"
+  h2: "The World Cabinets <span class=\"amp\">&amp;</span> Closets Difference"
+  features:
+    - title: "Expert Designers"
+      text: "Our team creates closet layouts tailored to your space, lifestyle, and needs."
+    - title: "Quality Craftsmanship"
+      text: "We use premium materials and precision craftsmanship to ensure lasting beauty."
+    - title: "Seamless Experience"
+      text: "From design to installation, we make the process easy and stress-free."
+    - title: "Built for You"
+      text: "Every cabinet, finish, and detail is customized around your home."
+cta:
+  image: "img/reach-in-closet/07"
+  h2: "Ready to Transform Your Closet?"
+  text: "Let's create a reach-in closet that brings beauty and organization to your everyday life."
+  button: "Get Started Today"

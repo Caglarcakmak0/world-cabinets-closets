@@ -1,0 +1,23 @@
+service: kitchen-remodeling
+number: 6
+city: "Sterling"
+state: "Virginia"
+title: "Project - Sterling, Virginia"
+cover: "../../assets/projects/kitchen/project-06-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/kitchen/project-06-before-01.jpg"
+    after: "../../assets/projects/kitchen/project-06-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/kitchen/project-06-before-02.jpg"
+    after: "../../assets/projects/kitchen/project-06-after-02.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-06-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-06-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-06-view-03.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-06-view-04.jpg"
+  - type: image
+    img: "../../assets/projects/kitchen/project-06-view-05.jpg"

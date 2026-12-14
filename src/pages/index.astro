@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import VideoSection from '../components/sections/VideoSection.astro';
+
+const css = "\n  /* H4: plain upright ampersand instead of the Playfair swash glyph */\n  .amp{font-family:\"DM Serif Display Amp\",var(--serif);font-weight:400}\n  /* H4: forced 2-line break in the \"Why Choose\" heading;\n     dropped under 420px where line 1 no longer fits, so it wraps naturally */\n  .brk{display:inline}\n  @media(max-width:419px){.brk{display:none}}\n  /* H6: keep the CTA heading on a single line at desktop widths only */\n  @media(min-width:900px){\n    .cta-oneline{white-space:nowrap;font-size:clamp(1.45rem,2.2vw,2rem)}\n  }\n";
+---
+<BaseLayout title={"Kitchen, Bath & Closets in Fairfax, VA | World Cabinets & Closets"} description={"Kitchen and bathroom remodeling, custom cabinets and closets in Fairfax, VA. Explore our work and call World Cabinets & Closets for a free consultation."} path="/" ogImage="/assets/img/home/04.jpg" ogImageAlt={"Kitchen & Bathroom Remodeling and Custom Closets in Fairfax, VA"} active="home">
+  <Fragment slot="head">
+    <style is:inline set:html={css}></style>
+    <link rel="preload" as="image" type="image/webp" href="/assets/img/home/01-mobile-hero.webp" media="(max-width: 480px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="/assets/img/home/01.webp" media="(width > 480px)" fetchpriority="high">
+  </Fragment>
+
+
+<!-- HERO -->
+<Hero image="img/home/01">
+  <Fragment slot="h1">Kitchen <span class="amp">&amp;</span> Bathroom Remodeling and Custom Closets in Fairfax, VA</Fragment>
+  <Fragment slot="sub">Expert kitchen and bathroom remodeling, custom cabinetry, and custom closets. Thoughtfully designed to enhance your home and everyday living. Proudly serving Fairfax, VA, and Northern Virginia with quality craftsmanship and lasting value.</Fragment>
+  <Fragment slot="actions">
+    <a class="btn btn-primary" href="#services">Explore Remodeling <span class="arrow">→</span></a>
+    <a class="btn btn-outline" href="/contact/">Book Free Consultation</a>
+  </Fragment>
+</Hero>
+
+<!-- SERVICE CARDS -->
+<section id="services" class="bg-cream pad-sm" style="padding-bottom:clamp(3.5rem,7vw,6rem)">
+  <div class="container">
+    <div class="cards-overlap">
+      <div class="card-grid-3">
+        <article class="svc-card">
+          <a href="/kitchen-remodeling/" class="img"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/04-card-768.webp 768w, /assets/img/home/04-card-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 96px) / 3), 368px"><img fetchpriority="low" src="/assets/img/home/04.jpg" alt="Custom kitchen remodel" width="1920" height="1440"></picture></a>
+          <div class="body"><h3>Kitchen Remodeling</h3></div>
+        </article>
+        <article class="svc-card">
+          <a href="/bathroom-remodeling/" class="img"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/02-card-768.webp 768w, /assets/img/home/02-card-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 96px) / 3), 368px"><img fetchpriority="low" src="/assets/img/home/02.jpg" alt="Bathroom renovation" width="1920" height="1440"></picture></a>
+          <div class="body"><h3>Bathroom Remodeling</h3></div>
+        </article>
+        <article class="svc-card">
+          <a href="/walk-in-closets/" class="img"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/03-card-768.webp 768w, /assets/img/home/03-card-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 860px) calc(100vw - 48px), (max-width: 1200px) calc((100vw - 96px) / 3), 368px"><img fetchpriority="low" src="/assets/img/home/03.jpg" alt="Custom closet and storage" width="1920" height="1440"></picture></a>
+          <div class="body"><h3>Custom Closets</h3></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="bg-cream pad-sm">
+  <div class="container">
+    <div class="section-head">
+      <h2>Beautifully Remodeled Spaces, Built Around Your Lifestyle</h2>
+      <p>At World Cabinets &amp; Closets, we specialize in kitchen &amp; bathroom remodeling, custom closets, and whole-home remodeling. From concept to completion, our team delivers custom cabinetry and expert craftsmanship that transform your home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="bg-white pad">
+  <div class="container">
+    <div class="section-head"><h2>Why Choose World Cabinets <br class="brk"><span class="amp">&amp;</span> Closets</h2></div>
+    <div class="features-4">
+      <div class="feature">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>
+        <h3>Custom Design</h3>
+        <p>Tailored remodeling solutions that reflect your style, space, and how you live.</p>
+      </div>
+      <div class="feature">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9.5 8 12 21M14.5 8 12 21"/></svg></div>
+        <h3>Premium Finishes</h3>
+        <p>High-quality materials and finishes selected for beauty, durability, and lasting value.</p>
+      </div>
+      <div class="feature">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20M7 4v5M12 9v9M2 18h20"/></svg></div>
+        <h3>3D Planning</h3>
+        <p>See your remodel come to life before we build with detailed 3D renderings.</p>
+      </div>
+      <div class="feature">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg></div>
+        <h3>Remodeling Expertise</h3>
+        <p>Experienced team, proven process, and expert project management from start to finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="bg-cream pad">
+  <div class="container">
+    <div class="section-head"><h2>Featured Remodeling Projects</h2></div>
+    <div class="proj-grid">
+      <a class="g-item p1" href="/kitchen-remodeling/"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/04-768w.webp 768w, /assets/img/home/04-1200w.webp 1200w, /assets/img/home/04.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1024px) calc((100vw - 67.2px) / 2), 371px"><img fetchpriority="low" src="/assets/img/home/04.jpg" alt="Kitchen Remodeling" width="1920" height="1440" loading="lazy" decoding="async"></picture><span class="g-cap"><h4>Kitchen Remodeling</h4></span></a>
+      <a class="g-item p2" href="/bathroom-remodeling/"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/05-768w.webp 768w, /assets/img/home/05-1200w.webp 1200w, /assets/img/home/05.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1024px) calc((100vw - 105.6px) / 4), 371px"><img fetchpriority="low" src="/assets/img/home/05.jpg" alt="Bathroom Remodeling" width="1920" height="1440" loading="lazy" decoding="async"></picture><span class="g-cap"><h4>Bathroom Remodeling</h4></span></a>
+      <a class="g-item p3" href="/walk-in-closets/"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/06-768w.webp 768w, /assets/img/home/06-1200w.webp 1200w, /assets/img/home/06.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1024px) calc((100vw - 105.6px) / 4), 371px"><img fetchpriority="low" src="/assets/img/home/06.jpg" alt="Walk-In Closets" width="1920" height="1440" loading="lazy" decoding="async"></picture><span class="g-cap"><h4>Walk-In Closets</h4></span></a>
+      <a class="g-item p4" href="/reach-in-closets/"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/07-768w.webp 768w, /assets/img/home/07-1200w.webp 1200w, /assets/img/home/07.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1024px) calc((100vw - 105.6px) / 4), 371px"><img fetchpriority="low" src="/assets/img/home/07.jpg" alt="Reach-In Closets" width="1920" height="1440" loading="lazy" decoding="async"></picture><span class="g-cap"><h4>Reach-In Closets</h4></span></a>
+      <a class="g-item p5" href="/tv-center/"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/09-768w.webp 768w, /assets/img/home/09-1200w.webp 1200w, /assets/img/home/09.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1024px) calc((100vw - 105.6px) / 4), 371px"><img fetchpriority="low" src="/assets/img/home/09.jpg" alt="TV Center" width="1920" height="1440" loading="lazy" decoding="async"></picture><span class="g-cap"><h4>TV Center</h4></span></a>
+      <a class="g-item p6" href="/laundry-rooms/"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/home/08-768w.webp 768w, /assets/img/home/08-1200w.webp 1200w, /assets/img/home/08.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1024px) calc((100vw - 105.6px) / 4), 371px"><img fetchpriority="low" src="/assets/img/home/08.jpg" alt="Laundry Rooms" width="1920" height="1440" loading="lazy" decoding="async"></picture><span class="g-cap"><h4>Laundry Rooms</h4></span></a>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a class="btn btn-navy" href="/portfolio/">View More Projects <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="bg-cream pad" id="customer-reviews">
+  <div class="container reviews-layout">
+    <div>
+      <p class="eyebrow">Google Reviews</p>
+      <h2>Our Customers Experience</h2>
+      <p class="review-score"><strong>5.0</strong> <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></p>
+      <p>27 Google reviews <small>as of November 1, 2026</small></p>
+      <a class="btn btn-navy" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x435d66a4a9f565b:0xf179ae310821c89c" target="_blank" rel="noopener">Read Reviews on Google <span class="arrow">→</span></a>
+    </div>
+    <div class="review-cards">
+      <article class="review-card">
+        <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <blockquote>“I felt completely comfortable trusting them with my home”</blockquote>
+        <p class="review-author">Neslihan Baysal</p>
+        <a href="https://www.google.com/maps/contrib/118415645857159358095/reviews" target="_blank" rel="noopener">Review excerpt · Read on Google</a>
+      </article>
+      <article class="review-card">
+        <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <blockquote>“Ashley and Ethan were great to work with”</blockquote>
+        <p class="review-author">Dan DeSloover</p>
+        <a href="https://www.google.com/maps/contrib/104240452997582691514/reviews" target="_blank" rel="noopener">Review excerpt · Read on Google</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<VideoSection />
+
+<!-- PROCESS -->
+<section class="bg-white pad">
+  <div class="container">
+    <div class="section-head"><h2>Our Remodeling Process</h2></div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Consultation</h3><p>We listen to your ideas, assess your space, and discuss your goals and budget.</p></div>
+      <div class="step"><div class="num">02</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/></svg></div><h3>Design</h3><p>We create a custom design and 3D renderings that fit your style and needs.</p></div>
+      <div class="step"><div class="num">03</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></div><h3>Estimate</h3><p>We provide a detailed, transparent estimate so you know what to expect.</p></div>
+      <div class="step"><div class="num">04</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><h3>Material Selection</h3><p>Choose from premium materials, finishes, hardware, and fixtures.</p></div>
+      <div class="step"><div class="num">05</div><div class="sic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-7 7 2 2 7-7a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2z"/></svg></div><h3>Installation</h3><p>We finalize the plan, schedule the project, and prepare for a smooth installation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<CtaBand image="img/home/01" h2={"Let's Transform Your Kitchen-Bathroom-Closet-Entire Home"} text={"Visit our showroom or book a free remodeling consultation. See our quality craftsmanship and start creating a space you'll love."} h2Class="cta-oneline" button={"Book a Free Consultation"} href="/contact/" />
+
+<!-- FOOTER -->
+  <script is:inline slot="scripts" src="/assets/js/videos.js" defer></script>
+</BaseLayout>

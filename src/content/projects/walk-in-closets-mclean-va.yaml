@@ -1,0 +1,36 @@
+service: walk-in-closets
+number: 11
+city: "McLean"
+state: "Virginia"
+title: "Project - McLean, Virginia"
+cover: "../../assets/projects/walk-in/project-11-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/walk-in/project-11-before-01.jpg"
+    after: "../../assets/projects/walk-in/project-11-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/walk-in/project-11-before-02.jpg"
+    after: "../../assets/projects/walk-in/project-11-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/walk-in/project-11-before-03.jpg"
+    after: "../../assets/projects/walk-in/project-11-after-03.jpg"
+  - type: compare
+    before: "../../assets/projects/walk-in/project-11-before-04.jpg"
+    after: "../../assets/projects/walk-in/project-11-after-04.jpg"
+  - type: compare
+    before: "../../assets/projects/walk-in/project-11-before-05.jpg"
+    after: "../../assets/projects/walk-in/project-11-after-05.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-11-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-11-view-02.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-11-view-03.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-11-view-04.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-11-view-05.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-11-view-06.jpg"
+  - type: image
+    img: "../../assets/projects/walk-in/project-11-view-07.jpg"

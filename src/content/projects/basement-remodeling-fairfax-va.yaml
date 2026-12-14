@@ -1,0 +1,20 @@
+service: basement-remodeling
+number: 1
+city: "Fairfax"
+state: "Virginia"
+title: "Project - Fairfax, Virginia"
+cover: "../../assets/projects/basement/project-01-after-01.jpg"
+slides:
+  - type: compare
+    before: "../../assets/projects/basement/project-01-before-01.jpg"
+    after: "../../assets/projects/basement/project-01-after-01.jpg"
+  - type: compare
+    before: "../../assets/projects/basement/project-01-before-02.jpg"
+    after: "../../assets/projects/basement/project-01-after-02.jpg"
+  - type: compare
+    before: "../../assets/projects/basement/project-01-before-03.jpg"
+    after: "../../assets/projects/basement/project-01-after-03.jpg"
+  - type: image
+    img: "../../assets/projects/basement/project-01-view-01.jpg"
+  - type: image
+    img: "../../assets/projects/basement/project-01-view-02.jpg"
