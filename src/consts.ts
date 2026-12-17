@@ -13,7 +13,8 @@ export const ADDRESS = {
 export const ADDRESS_LOCALITY = `${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}`;
 export const SHOWROOM_ADDRESS = `${ADDRESS.street}, ${ADDRESS_LOCALITY}`;
 const mapQuery = `${BUSINESS_NAME}, ${SHOWROOM_ADDRESS}`;
-export const MAP_EMBED_URL = `https://www.google.com/maps?${new URLSearchParams({ q: mapQuery, output: 'embed' })}`;
+// Google Maps > Share > Embed a map. Regenerate if the showroom moves.
+export const MAP_EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3107.108252021842!2d-77.3312977!3d38.852879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x435d66a4a9f565b%3A0xf179ae310821c89c!2sWorld%20Cabinets%20and%20Closets!5e0!3m2!1sen!2sus!4v1797520246134!5m2!1sen!2sus';
 export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?${new URLSearchParams({ api: '1', destination: mapQuery })}`;
 
 /**
