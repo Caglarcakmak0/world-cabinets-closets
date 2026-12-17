@@ -1,2 +1,4 @@
-RESEND_API_KEY=re_xxx
-RESEND_DRY_RUN=1
+# Worker secrets only. Offline tests use fakes and need no credentials.
+RESEND_API_KEY=
+TURNSTILE_SECRET=
+RATE_LIMIT_SECRET=

@@ -27,10 +27,12 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test
       - run: pnpm build
         env:
-          # GitHub Pages cannot run functions/api/contact.ts.
-          PUBLIC_FORM_ENABLED: 'false'
+          PUBLIC_FORM_ENABLED: 'true'
+          PUBLIC_CONTACT_ENDPOINT: 'https://world-cabinets-contact.worldcabinetsandclosets.workers.dev/api/contact'
+          PUBLIC_TURNSTILE_SITE_KEY: '0x4AAAAAAG0WLo5inK2WDzml'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

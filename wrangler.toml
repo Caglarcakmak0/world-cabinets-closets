@@ -1,7 +1,17 @@
-name = "world-cabinets"
-pages_build_output_dir = "./dist"
+name = "world-cabinets-contact"
+main = "worker/index.ts"
 compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
 
 [vars]
 TO_EMAIL = "info@worldcabinetsandclosets.com"
-FROM_EMAIL = "World Cabinets Website <form@worldcabinetsandclosets.com>"
+FROM_EMAIL = "World Cabinets Website <form@notify.worldcabinetsandclosets.com>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "world-cabinets-contact"
+database_id = "e960dc81-d2c6-45c9-ba5f-9e0eec0dc88b"
+
+[triggers]
+crons = ["*/5 * * * *"]
