@@ -1,7 +1,6 @@
 ---
-import { ADDRESS, ADDRESS_LOCALITY, SHOWROOM_ADDRESS, MAP_EMBED_URL, DIRECTIONS_URL } from '../consts';
+import { ADDRESS, ADDRESS_LOCALITY, SHOWROOM_ADDRESS, MAP_EMBED_URL, DIRECTIONS_URL, PHONE_DISPLAY, PHONE_TEL, EMAIL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/sections/Hero.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import ContactForm from '../components/ContactForm.tsx';
 const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim() ?? '';
@@ -14,19 +13,9 @@ const css = "\n  .showroom-title { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line
 <BaseLayout pageType="ContactPage" title={"Contact World Cabinets & Closets | Fairfax, VA"} description={"Call (703) 606-8033 for a free consultation with World Cabinets & Closets in Fairfax, VA. Find our showroom address, business hours and directions."} path="/contact/" ogImage="/assets/img/contact/01.jpg" ogImageAlt={"Let's Bring Your Vision to Life"} active="contact">
   <Fragment slot="head">
     <style is:inline set:html={css}></style>
-    <link rel="preload" as="image" type="image/webp" href="/assets/img/contact/01-mobile-hero.webp" media="(max-width: 480px)" fetchpriority="high">
-    <link rel="preload" as="image" type="image/webp" href="/assets/img/contact/01.webp" media="(width > 480px)" fetchpriority="high">
   </Fragment>
 
-
-<!-- HERO -->
-<Hero image="img/contact/01">
-  <Fragment slot="h1">Let's Bring Your Vision to Life</Fragment>
-  <Fragment slot="sub">We'd love to hear about your project. Reach out to us for a free consultation and let's create a space you'll love for years to come.</Fragment>
-  <Fragment slot="actions">
-    <a class="btn btn-primary" href="#contact-form">Book a Free Consultation <span class="arrow">→</span></a>
-  </Fragment>
-</Hero>
+<h1 class="visually-hidden">Contact World Cabinets &amp; Closets</h1>
 
 <!-- CONTACT INFO BAR -->
 <section class="bg-cream pad-sm">
@@ -34,27 +23,27 @@ const css = "\n  .showroom-title { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line
     <div class="contact-info-bar">
       <div class="ci">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-        <h3>Call Us</h3>
-        <p>(703) 606-8033</p>
+        <h2>Call Us</h2>
+        <p><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></p>
         <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
         <p>Sat: 10:00 AM - 4:00 PM</p>
       </div>
       <div class="ci">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div>
-        <h3>Email Us</h3>
-        <p>info@worldcabinetsandclosets.com</p>
+        <h2>Email Us</h2>
+        <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
         <p>We'll respond within 1–2 business days.</p>
       </div>
       <div class="ci">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <h3>Visit Us</h3>
+        <h2>Visit Us</h2>
         <p>{ADDRESS.street}</p>
         <p>{ADDRESS_LOCALITY}</p>
         <p>By appointment only</p>
       </div>
       <div class="ci">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3>Business Hours</h3>
+        <h2>Business Hours</h2>
         <p>Monday - Friday</p>
         <p>9:00 AM - 6:00 PM</p>
         <p>Saturday 10:00 AM - 4:00 PM</p>
@@ -64,14 +53,14 @@ const css = "\n  .showroom-title { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line
 </section>
 
 <!-- FORM + MAP -->
-<section class="bg-cream pad">
+<section class="bg-cream pad contact-details">
   <div class="container">
     <div class="split">
       <div class="split-body form-card">
         <h2>Send Us a Message</h2>
         <hr class="divider">
         <p>Fill out the form below and a member of our team will get back to you shortly.</p>
-        {!formEnabled && <p class="form-note">Online enquiries are temporarily unavailable. Please call <a href="tel:+17036068033">(703) 606-8033</a> to book your free consultation.</p>}
+        {!formEnabled && <p class="form-note">Online enquiries are temporarily unavailable. Please call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> to book your free consultation.</p>}
         <ContactForm client:load config={formEnabled ? { endpoint, siteKey } : null} />
       </div>
       <div class="split-body">
@@ -105,3 +94,19 @@ const css = "\n  .showroom-title { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line
 
 <!-- FOOTER -->
 </BaseLayout>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ci h2 { font-size: 1.05rem; margin-bottom: .7rem; }
+  .ci p { overflow-wrap: anywhere; }
+  .ci a:hover, .ci a:focus-visible { text-decoration: underline; }
+  .contact-details { padding-top: 0; }
+  .contact-details .split { align-items: start; }
+</style>
