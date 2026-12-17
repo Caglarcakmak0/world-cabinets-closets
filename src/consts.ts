@@ -4,13 +4,17 @@ export const PHONE_DISPLAY = '(703) 606-8033';
 export const PHONE_TEL = '+17036068033';
 export const EMAIL = 'info@worldcabinetsandclosets.com';
 export const ADDRESS = {
-  street: '11202-A Lee Highway',
+  street: '11202 Main St, B1',
   city: 'Fairfax',
   region: 'VA',
-  regionName: 'Virginia',
   postalCode: '22030',
   country: 'US',
 };
+export const ADDRESS_LOCALITY = `${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}`;
+export const SHOWROOM_ADDRESS = `${ADDRESS.street}, ${ADDRESS_LOCALITY}`;
+const mapQuery = `${BUSINESS_NAME}, ${SHOWROOM_ADDRESS}`;
+export const MAP_EMBED_URL = `https://www.google.com/maps?${new URLSearchParams({ q: mapQuery, output: 'embed' })}`;
+export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?${new URLSearchParams({ api: '1', destination: mapQuery })}`;
 
 /**
  * The 11 service pages. `slug` is the new URL (/<slug>/), `legacy` the old
