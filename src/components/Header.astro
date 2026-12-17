@@ -1,11 +1,12 @@
 ---
 import type { NavKey } from '../consts';
+import Logo from './Logo.astro';
 interface Props { active?: NavKey }
 const { active } = Astro.props;
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/logo-166w.webp 166w, /assets/img/logo-332w.webp 332w" sizes="166px"><img src="/assets/img/logo.png" alt="World Cabinets &amp; Closets" width="700" height="363"></picture></a>
+    <a class="brand" href="/"><Logo /></a>
     <nav class="nav" aria-label="Primary">
       <ul class="nav-links" id="site-menu">
         <li><a href="/" class:list={[{ active: active === 'home' }]}>Home</a></li>

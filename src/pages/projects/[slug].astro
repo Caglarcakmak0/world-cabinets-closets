@@ -53,6 +53,9 @@ const graph = [
       .pp-item{border-radius:8px;overflow:hidden;background:var(--cream-2)}
       .pp-item>img{display:block;width:100%;height:auto}
       .pp-cmp .cmp{width:100%;max-height:none}
+      .pp-item:only-child{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;background:none}
+      .pp-item:only-child>img{width:auto;max-height:80svh;border-radius:8px}
+      .pp-cmp:only-child .cmp{width:min(100%,80svh * var(--rn))}
       .pp-back{margin-top:2.5rem;text-align:center}
     </style>
   </Fragment>

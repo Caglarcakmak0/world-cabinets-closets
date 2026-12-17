@@ -1,0 +1,36 @@
+---
+import { BUSINESS_NAME } from '../consts';
+interface Props { lazy?: boolean }
+const { lazy = false } = Astro.props;
+---
+<span class="site-logo" role="img" aria-label={BUSINESS_NAME}>
+  <span class="wordmark">
+    <img src="/assets/img/logo.png" alt="" width="700" height="363" loading={lazy ? 'lazy' : 'eager'} />
+  </span>
+  <span class="descriptor">Cabinets &amp; Closets</span>
+</span>
+
+<style>
+  .site-logo {
+    display: block;
+    width: 166px;
+    color: var(--navy);
+    text-align: center;
+  }
+  /* Keep the original wordmark and divider, and typeset the small print below. */
+  .wordmark {
+    display: block;
+    aspect-ratio: 700 / 286;
+    overflow: hidden;
+  }
+  img { width: 100%; height: auto; }
+  .descriptor {
+    display: block;
+    margin-top: 3px;
+    font: 650 10px/14px var(--sans);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    padding-left: .14em;
+    white-space: nowrap;
+  }
+</style>
