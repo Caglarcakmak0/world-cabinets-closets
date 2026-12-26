@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/postbuild.mjs && node scripts/verify-seo.mjs",
+    "build": "astro build && node scripts/postbuild.mjs && node scripts/verify-seo.mjs && node scripts/verify-showcases.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/*.test.mjs"

@@ -19,9 +19,9 @@ declare global {
   interface Window { turnstile?: Turnstile }
 }
 
-const UNAVAILABLE_TEXT = 'Online enquiries are temporarily unavailable. Please call (703) 606-8033.';
+const UNAVAILABLE_TEXT = 'Online enquiries are temporarily unavailable. Please call (571) 729-1780.';
 const ERROR_TEXT =
-  'We could not confirm your message was sent. Your details are still here. Please try again or call (703) 606-8033.';
+  'We could not confirm your message was sent. Your details are still here. Please try again or call (571) 729-1780.';
 
 // Only a random seed persists in the tab. Retries with a new Turnstile token
 // keep the same identifier, including after a reload with restored fields.

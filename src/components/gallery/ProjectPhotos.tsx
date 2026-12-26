@@ -15,13 +15,13 @@ export default function ProjectPhotos({ project }: { project: ViewerProject }) {
         if (s.type === 'compare') {
           n += 1;
           return (
-            <div className="pp-item pp-cmp" key={i}>
+            <div className="pp-item pp-cmp" id={`view-${i + 1}`} key={i}>
               <Compare before={s.before} after={s.after} title={project.title} n={n} lazy={lazy} sizes={sizes} />
             </div>
           );
         }
         return (
-          <div className="pp-item" key={i}>
+          <div className="pp-item" id={`view-${i + 1}`} key={i}>
             <Photo image={s.img} alt={`${project.title}, photo ${i + 1}`} lazy={lazy} sizes={sizes} />
           </div>
         );

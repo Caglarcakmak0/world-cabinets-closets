@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
     `- [Home](${SITE_URL}/): Overview of remodeling and custom storage services.`,
     `- [About](${SITE_URL}/about/): Business background and approach.`,
     `- [Portfolio](${SITE_URL}/portfolio/): Browse completed project galleries by service.`,
-    `- [Process](${SITE_URL}/process/): Consultation, design, estimate, selection and installation.`,
+    `- [Our Process](${SITE_URL}/process/): Consultation, design, estimate, selection and installation.`,
     `- [Contact](${SITE_URL}/contact/): Showroom address, directions, hours and consultation form.`,
     '',
     '## Services',

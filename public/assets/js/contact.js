@@ -11,7 +11,7 @@
     if (sending || !form.reportValidity()) return;
     var endpoint = form.dataset.endpoint;
     if (!endpoint) {
-      status.textContent = 'Online enquiries are temporarily unavailable. Please call (703) 606-8033.';
+      status.textContent = 'Online enquiries are temporarily unavailable. Please call (571) 729-1780.';
       return;
     }
     sending = true;
@@ -33,7 +33,7 @@
       success.hidden = false;
       success.focus();
     } catch (error) {
-      status.textContent = 'We could not confirm your message was sent. Your details are still here. Please try again or call (703) 606-8033.';
+      status.textContent = 'We could not confirm your message was sent. Your details are still here. Please try again or call (571) 729-1780.';
     } finally {
       clearTimeout(timeout);
       sending = false;

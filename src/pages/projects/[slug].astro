@@ -1,9 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import { getImage } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectPhotos from '../../components/gallery/ProjectPhotos';
-import { toViewerProject, projectMeta } from '../../components/gallery/data';
+import ProjectShowcase from '../../components/gallery/ProjectShowcase';
+import AshburnDesignDetails from '../../components/gallery/AshburnDesignDetails';
+import { toViewerProject, toViewerImage, projectMeta } from '../../components/gallery/data';
 import { SERVICES, SITE_URL, BUSINESS_NAME } from '../../consts';
 
 export async function getStaticPaths() {
@@ -23,6 +25,9 @@ const description =
   `${svc.name} project in ${d.city}, Virginia by ${BUSINESS_NAME}. Browse the photos and before and after comparisons.`;
 
 const project = await toViewerProject(entry.id, d);
+const ashburn = entry.id === 'kitchen-remodeling-ashburn-va';
+const extraPhoto = (n: number) => { const slide = d.slides[n + 3]; return slide?.type === 'image' ? slide.img : undefined; };
+const ashburnPhotos = ashburn ? {cooktop: await toViewerImage(extraPhoto(4)!), island: await toViewerImage(extraPhoto(3)!), blue: await toViewerImage(extraPhoto(2)!)} : undefined;
 const og = await getImage({ src: d.cover, format: 'jpeg', width: 1200 });
 const hero = await getImage({ src: d.cover, format: 'webp', width: 1600 });
 
@@ -50,6 +55,7 @@ const graph = [
 >
   <Fragment slot="head">
     <style is:global>
+      .project-showcase-hero .breadcrumb,.project-showcase-hero .breadcrumb a{color:var(--navy)}
       .pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.5rem;align-items:start}
       .pp-item{border-radius:8px;overflow:hidden;background:var(--cream-2)}
       .pp-item>img{display:block;width:100%;height:auto}
@@ -57,29 +63,61 @@ const graph = [
       .pp-item:only-child{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;background:none}
       .pp-item:only-child>img{width:auto;max-height:80svh;border-radius:8px}
       .pp-cmp:only-child .cmp{width:min(100%,80svh * var(--rn))}
+      .ashburn-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,60px);align-items:center;margin-bottom:clamp(35px,6vw,80px)}
+      .ashburn-detail picture{display:block}
+      .ashburn-detail img{width:100%;height:auto;border-radius:8px}
+      .ashburn-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .ashburn-pair picture{display:block}
+      .ashburn-pair img{width:100%;height:auto;border-radius:8px}
+      .ashburn-window{margin-bottom:clamp(35px,6vw,80px)}
+      .ashburn-design-note{background:var(--navy);color:#fff;padding:clamp(20px,4vw,48px);border-radius:8px}
+      .ashburn-design-note h3,.ashburn-design-note .eyebrow{color:#fff}
+      .ashburn-choices button{display:flex;width:100%;justify-content:space-between;text-align:left;padding:12px 4px;color:#fff;background:none;border:none;border-top:1px solid rgba(255,255,255,.24);font:inherit;cursor:pointer;font-weight:600}
+      .ashburn-choices p{margin:.3rem 0 1rem}
+      .ashburn-swatches{display:flex;flex-wrap:wrap;gap:.8rem}
+      .ashburn-swatches button{display:grid;justify-items:center;gap:.3rem;border:1px solid transparent;background:none;font:inherit;font-size:.85rem;padding:.6rem;border-radius:6px;cursor:pointer}
+      .ashburn-swatches button[aria-pressed="true"]{border-color:var(--navy)}
+      .ashburn-swatches button span{display:block;border-radius:50%;width:25px;height:25px;border:1px solid #aaa}
+      @media(max-width:760px){.ashburn-detail{grid-template-columns:1fr}}
       .pp-back{margin-top:2.5rem;text-align:center}
     </style>
   </Fragment>
 
-  <section class="hero">
-    <div class="hero-bg" style={`background-image:url('${hero.src}')`}></div>
-    <div class="container">
-      <div class="hero-inner">
+  <section class="bg-white">
+    <div class="container project-showcase-hero">
+      <div class="showcase-copy">
         <p class="breadcrumb"><a href="/">Home</a> / <a href={`/${svc.slug}/`}>{svc.name}</a> / <span>{d.city}</span></p>
-        <h1>{d.title}</h1>
-        <p class="hero-sub">{description}</p>
+        <p class="eyebrow">{svc.name} · {d.city}, VA</p>
+        <h1>{d.city} <em>{svc.name === 'Kitchen Remodeling' ? 'kitchen' : svc.name === 'Bathroom Remodeling' ? 'bathroom' : svc.name.toLowerCase()}.</em></h1>
+        <p>{entry.id === 'kitchen-remodeling-ashburn-va' ? 'White cabinets brighten the window bay. A blue island faces the cooktop.' : description}</p>
+        <div class="showcase-actions">
+          <a class="btn btn-navy" href="/contact/">Book a free consultation <span aria-hidden="true">↗</span></a>
+          <a class="showcase-details" href="#details">Project details ↓</a>
+        </div>
       </div>
+      <ProjectShowcase client:load project={project} detail />
     </div>
   </section>
 
-  <section class="bg-white pad">
+  <section class="bg-white pad" id="details">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">{svc.name}</p>
-        <h2>Project Photos</h2>
+        <h2>{entry.id === 'kitchen-remodeling-ashburn-va' ? 'A view of the Ashburn kitchen' : 'Project Photos'}</h2>
         <p>{projectMeta(d.slides)}</p>
       </div>
-      <ProjectPhotos client:visible project={project} />
+      {ashburn && <div class="ashburn-stories">
+        <div class="ashburn-window">
+          <p class="eyebrow">The window bay</p><h3>A view of the garden.</h3><p>The sink sits in the bay window, looking out over the trees.</p>
+          <div class="ashburn-pair">
+            {extraPhoto(5) && <Picture src={extraPhoto(5)!} formats={['webp']} widths={[768,1200]} sizes="(max-width:760px) 46vw, 560px" alt="Blue island, cabinet drawers and windows in Ashburn" loading="lazy" />}
+            {extraPhoto(6) && <Picture src={extraPhoto(6)!} formats={['webp']} widths={[768,1200]} sizes="(max-width:760px) 46vw, 560px" alt="Apron sink under the windows in Ashburn" loading="lazy" />}
+          </div>
+        </div>
+        {ashburnPhotos && <AshburnDesignDetails client:visible photos={ashburnPhotos}/>}
+        <h3>Explore every view</h3>
+      </div>}
+            <ProjectPhotos client:visible project={project} />
       <p class="pp-back"><a class="btn btn-ghost" href={`/${svc.slug}/#project-gallery`}>All {svc.name} projects <span class="arrow">→</span></a></p>
     </div>
   </section>

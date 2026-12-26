@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://worldcabinetsandclosets.com';
 export const BUSINESS_NAME = 'World Cabinets & Closets';
-export const PHONE_DISPLAY = '(703) 606-8033';
-export const PHONE_TEL = '+17036068033';
+export const PHONE_DISPLAY = '(571) 729-1780';
+export const PHONE_TEL = '+15717291780';
 export const EMAIL = 'info@worldcabinetsandclosets.com';
 export const ADDRESS = {
   street: '11202 Main St, B1',

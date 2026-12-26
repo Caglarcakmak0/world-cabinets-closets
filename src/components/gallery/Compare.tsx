@@ -35,6 +35,7 @@ export function Compare({
   n,
   lazy = false,
   sizes,
+  presets = false,
 }: {
   before: ViewerImage;
   after: ViewerImage;
@@ -42,6 +43,7 @@ export function Compare({
   n: number;
   lazy?: boolean;
   sizes?: string;
+  presets?: boolean;
 }) {
   const [pos, setPos] = useState(50);
   const style = {
@@ -49,7 +51,7 @@ export function Compare({
     '--rn': String(after.w / after.h),
     '--pos': `${pos}%`,
   } as CSSProperties;
-  return (
+  const comparison = (
     <div className="cmp" style={style}>
       <Photo image={before} alt={`${title}, before view ${n}`} lazy={lazy} sizes={sizes} />
       <div className="cmp-after">
@@ -71,4 +73,13 @@ export function Compare({
       />
     </div>
   );
+  if (!presets) return comparison;
+  return <div className="showcase-comparison">
+      {comparison}
+      <div className="showcase-states" role="group" aria-label="Before and after">
+        {[{label:'Before',pos:100},{label:'Compare',pos:50},{label:'After',pos:0}].map(item =>
+          <button type="button" key={item.label} aria-pressed={item.pos === 50 ? pos > 0 && pos < 100 : pos === item.pos} onClick={() => setPos(item.pos)}>{item.label}</button>
+        )}
+      </div>
+    </div>;
 }
