@@ -6,7 +6,7 @@ import VideoSection from '../components/sections/VideoSection.astro';
 
 const css = "\n  /* H4: plain upright ampersand instead of the Playfair swash glyph */\n  .amp{font-family:\"DM Serif Display Amp\",var(--serif);font-weight:400}\n  /* H4: forced 2-line break in the \"Why Choose\" heading;\n     dropped under 420px where line 1 no longer fits, so it wraps naturally */\n  .brk{display:inline}\n  @media(max-width:419px){.brk{display:none}}\n  /* H6: keep the CTA heading on a single line at desktop widths only */\n  @media(min-width:900px){\n    .cta-oneline{white-space:nowrap;font-size:clamp(1.45rem,2.2vw,2rem)}\n  }\n";
 ---
-<BaseLayout title={"Kitchen, Bath & Closets in Fairfax, VA | World Cabinets & Closets"} description={"Kitchen and bathroom remodeling, custom cabinets and closets in Fairfax, VA. Explore our work and call World Cabinets & Closets for a free consultation."} path="/" ogImage="/assets/img/home/04.jpg" ogImageAlt={"Kitchen & Bathroom Remodeling and Custom Closets in Fairfax, VA"} active="home">
+<BaseLayout title={"Kitchen & Bath Remodeling, Closets in Fairfax, VA | World Cabinets & Closets"} description={"Kitchen and bathroom remodeling, custom cabinets and closets in Fairfax and Northern Virginia. View our projects and book a free consultation."} path="/" ogImage="/assets/img/home/04.jpg" ogImageAlt={"Kitchen & Bathroom Remodeling and Custom Closets in Fairfax, VA"} active="home">
   <Fragment slot="head">
     <style is:inline set:html={css}></style>
     <link rel="preload" as="image" type="image/webp" href="/assets/img/home/01-mobile-hero.webp" media="(max-width: 480px)" fetchpriority="high">
