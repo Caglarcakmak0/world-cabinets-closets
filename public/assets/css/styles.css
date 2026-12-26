@@ -219,7 +219,7 @@ section{position:relative}
 .g-item:hover{box-shadow:var(--shadow)}
 .g-cap{position:absolute;left:0;right:0;bottom:0;padding:1rem;
   background:linear-gradient(transparent 0,rgba(13,22,40,.78) .75rem,rgba(13,22,40,.85) 100%);color:#fff}
-.g-cap h4{font-family:var(--sans);font-weight:600;font-size:.95rem;color:#fff;margin:0}
+.g-cap h3,.g-cap h4{font-family:var(--sans);font-weight:600;font-size:.95rem;color:#fff;margin:0}
 .g-cap p{font-size:.8rem;color:rgba(255,255,255,.8);margin:.2rem 0 0}
 
 /* featured projects (home) */
@@ -288,7 +288,7 @@ textarea.form-field{min-height:120px;resize:vertical}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:2rem}
 .footer-brand .site-logo{margin-bottom:1.2rem}
 .footer-brand p{font-size:.9rem;line-height:1.7}
-.footer-col h4{font-family:var(--sans);color:var(--ink);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.2rem}
+.footer-col h2,.footer-col h4{font-family:var(--sans);color:var(--ink);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.2rem}
 .footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
 .footer-col a,.footer-col li{font-size:.9rem;color:var(--body)}
 .footer-col a:hover{color:var(--orange-text)}
@@ -526,3 +526,6 @@ html.lb-lock{overflow:hidden}
 
 /* contact form: visible field labels */
 .field-label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:.35rem}
+
+/* Accessible section headings without changing the visible layout. */
+.seo-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
