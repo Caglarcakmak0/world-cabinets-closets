@@ -46,9 +46,9 @@ const WIDTHS = [368, 736, 1100];
           <li class="pcard">
             {hasCmp ? (
               <div class="pcard-media pcard-cmp">
-                <Picture src={first.before} formats={['avif']} fallbackFormat="webp" widths={WIDTHS} sizes={SIZES} alt="" loading="lazy" decoding="async" />
+                <Picture src={first.before} formats={['avif']} fallbackFormat="webp" widths={WIDTHS} sizes={SIZES} alt={`${alt}, before remodeling`} loading="lazy" decoding="async" />
                 <div class="pcard-after">
-                  <Picture src={first.after} formats={['avif']} fallbackFormat="webp" widths={WIDTHS} sizes={SIZES} alt={alt} loading="lazy" decoding="async" />
+                  <Picture src={first.after} formats={['avif']} fallbackFormat="webp" widths={WIDTHS} sizes={SIZES} alt={`${alt}, after remodeling`} loading="lazy" decoding="async" />
                 </div>
                 <span class="pcard-line" aria-hidden="true"></span>
                 <span class="cmp-tag cmp-tag-before" aria-hidden="true">Before</span>

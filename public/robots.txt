@@ -1,4 +1,9 @@
+# Public search crawlers may access public pages.
 User-agent: *
+Allow: /
+
+# ChatGPT search is independent of GPTBot training. Existing wildcard policy is unchanged.
+User-agent: OAI-SearchBot
 Allow: /
 
 Sitemap: https://worldcabinetsandclosets.com/sitemap-index.xml

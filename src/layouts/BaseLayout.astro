@@ -47,6 +47,16 @@ const business = {
   logo: `${SITE_URL}/assets/img/logo.png`,
   image: `${SITE_URL}/assets/img/home/04.jpg`,
   telephone: PHONE_TEL,
+  areaServed: [
+    { '@type': 'City', name: 'Fairfax', containedInPlace: { '@type': 'State', name: 'Virginia' } },
+    { '@type': 'Place', name: 'Northern Virginia' },
+  ],
+  sameAs: [
+    'https://www.facebook.com/worldcabinets1',
+    'https://www.instagram.com/worldcabinetsandclosets',
+    'https://www.tiktok.com/@world.cabinets.an',
+    'https://www.youtube.com/channel/UCfHDie9PL10sFqHPHX2N8YA',
+  ],
   email: EMAIL,
   address: {
     '@type': 'PostalAddress',
@@ -76,7 +86,20 @@ const website = {
   publisher: { '@id': `${SITE_URL}/#business` },
 };
 
-const breadcrumb = graph.find((n) => n['@type'] === 'BreadcrumbList' && typeof n['@id'] === 'string');
+const pageGraph = [...graph];
+const topLevelNames: Record<string, string> = { '/about/': 'About', '/contact/': 'Contact' };
+if (topLevelNames[path] && !pageGraph.some((node) => node['@type'] === 'BreadcrumbList')) {
+  pageGraph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: topLevelNames[path], item: canonical },
+    ],
+  });
+}
+const breadcrumb = pageGraph.find((n) => n['@type'] === 'BreadcrumbList' && typeof n['@id'] === 'string');
+const service = pageGraph.find((n) => n['@type'] === 'Service' && typeof n['@id'] === 'string');
 const webpage = {
   '@type': pageType,
   '@id': `${canonical}#webpage`,
@@ -86,14 +109,15 @@ const webpage = {
   inLanguage: 'en-US',
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: { '@id': `${SITE_URL}/#business` },
+  ...(service ? { mainEntity: { '@id': service['@id'] } } : {}),
   primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
   ...(breadcrumb ? { breadcrumb: { '@id': breadcrumb['@id'] } } : {}),
 };
 
-const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, website, webpage, ...graph] });
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, website, webpage, ...pageGraph] });
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -105,7 +129,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [bus
 <link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/assets/css/fonts.css?v=41fa102c72" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css?v=0ea689ba6d">
-<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+{!noindex && <link rel="describedby" href={`${SITE_URL}/llms.txt`}>}
 <link rel="canonical" href={canonical}>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content={BUSINESS_NAME}>

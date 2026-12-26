@@ -29,6 +29,7 @@ const hero = await getImage({ src: d.cover, format: 'webp', width: 1600 });
 const graph = [
   {
     '@type': 'BreadcrumbList',
+    '@id': `${SITE_URL}${path}#breadcrumb`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: svc.name, item: `${SITE_URL}/${svc.slug}/` },
