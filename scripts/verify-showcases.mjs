@@ -8,6 +8,8 @@ const ids = new Set();
 for(const service of services){
   const page = read(service + '/index.html');
   assert.match(page,/Our Process/);
+  assert.match(page,/editorial-motion\.css/);
+  assert.match(page,/editorial-motion\.js/);
   assert.match(page,/571\) 729-1780/);
   const details = [...page.matchAll(/class="showcase-details" href="(\/projects\/[^"]+)"/g)].map(x=>x[1]);
   assert.ok(details.length > 0, service);
@@ -19,6 +21,7 @@ for(const service of services){
     assert.match(detail,/project-showcase-hero/);
     assert.match(detail,/id="view-1"/);
     assert.match(detail,/noindex/);
+    assert.match(detail,/editorial-motion\.js/);
   }
 }
 assert.equal(total,39);

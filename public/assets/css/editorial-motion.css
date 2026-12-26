@@ -1,0 +1,41 @@
+/* Motion adapted from the World Cabinets v2 / Ashburn demo.
+   Content remains visible without JavaScript. No initial hero hold. */
+:root {
+  --editorial-ease: cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-highlight .editorial-word {
+    color: var(--body);
+    transition: color 160ms ease;
+  }
+  .editorial-highlight .editorial-word.is-ink { color: var(--navy); }
+  .editorial-highlight strong .editorial-word.is-ink { color: var(--orange-text); }
+  .btn .arrow { transition: transform 300ms ease; }
+  .showcase-details, .showcase-angles a { transition: background-color 250ms ease, color 250ms ease, text-decoration-color 250ms ease; }
+  .showcase-states button, .ashburn-swatches button { transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease; }
+  .ashburn-swatches button span { transition: transform 240ms ease; }
+  .ashburn-swatches button:hover span { transform: scale(1.08); }
+}
+@media (min-width: 861px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-links > li > a:not(.active):not(.btn)::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -4px; height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 250ms var(--editorial-ease);
+    pointer-events: none;
+  }
+  .nav-links > li > a:not(.active):not(.btn):hover::after,
+  .nav-links > li > a:not(.active):not(.btn):focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .editorial-highlight .editorial-word { color: inherit; transition: none; }
+  [data-editorial-animated] { opacity: 1 !important; transform: none !important; }
+  .btn .arrow, .showcase-details, .showcase-angles a, .showcase-states button,
+  .ashburn-swatches button, .ashburn-swatches button span { transition: none !important; animation: none !important; transform: none !important; }
+}

@@ -74,7 +74,7 @@ const graph = [
       <div class="split-body">
         <p class="eyebrow" set:html={s.intro.eyebrow} />
         <h2 set:html={s.intro.h2} />
-        {s.intro.paragraphs.map((p) => <p set:html={p} />)}
+        {s.intro.paragraphs.map((p, i) => <p data-motion-highlight={i === 0 ? "" : undefined} set:html={p} />)}
         {s.intro.pills && (
           <div class="pill-row">
             {s.intro.pills.map((text, i) => (
