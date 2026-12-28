@@ -550,12 +550,12 @@ html.lb-lock{overflow:hidden}
 .showcase-states{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:10px 0}
 .showcase-states button{color:var(--navy);font:inherit;font-size:.86rem;padding:.45rem .8rem;border:1px solid transparent;border-radius:5px;background:transparent;cursor:pointer}
 .showcase-states button[aria-pressed="true"]{background:#f0f2f4;border-color:#cfd4da;font-weight:700}
-.showcase-angles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:5px 0 0;border-top:1px solid #eaeaea}
-.showcase-angles a{display:flex;align-items:center;gap:.4rem;padding:5px;color:var(--navy);font-size:.77rem;text-decoration:none;border-radius:5px;min-width:0}
+.showcase-angles{display:grid;grid-template-columns:repeat(var(--angle-count,4),minmax(0,1fr));gap:7px;padding:7px 0 0;border-top:1px solid #eaeaea;align-items:stretch}
+.showcase-angles a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:7px 5px;color:var(--navy);font-size:.77rem;line-height:1.2;text-align:center;text-decoration:none;border-radius:5px;min-width:0;min-height:44px}
 .showcase-angles a:hover,.showcase-angles a:focus-visible{background:#f0f2f4;text-decoration:underline}
-.showcase-angles img{width:clamp(32px,4vw,65px);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.showcase-angles img{display:block;width:min(100%,72px);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.showcase-angles span{display:block;text-wrap:balance}
 .project-showcase-hero{padding:clamp(40px,7vw,100px) 0}
-@media(max-width:860px){.showcase-row,.project-showcase-hero{grid-template-columns:minmax(0,1fr);gap:20px}.showcase-actions{gap:.8rem}.showcase-angles a{flex-direction:column;justify-content:start;text-align:center}.showcase-angles img{width:100%;max-width:78px}}
+@media(max-width:860px){.showcase-row,.project-showcase-hero{grid-template-columns:minmax(0,1fr);gap:20px}.showcase-actions{gap:.8rem}.showcase-angles a{padding:7px 4px}}
 @media(max-width:380px){.showcase-states{gap:.1rem}.showcase-states button{padding:.35rem .55rem}}
 
 /* Project photography: an opaque, shared frame prevents either exposure

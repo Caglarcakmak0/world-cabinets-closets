@@ -21,7 +21,7 @@ export default function ProjectShowcase({ project, detail = false }: { project: 
           ? <Compare before={slide.before} after={slide.after} title={project.title} n={initial + 1} lazy={!detail} sizes={sizes} presets expand={<ExpandPhoto href={viewHref} onClick={event => open(event, initial)} />} />
           : <a className="showcase-cover-link" href={photoHref} onClick={event => open(event, initial)} style={{'--ratio': photoRatio(slide.img), '--rn': photoRatio(slide.img)} as CSSProperties} aria-label={`${project.title}: view larger photo`}><Photo image={slide.img} alt={project.title + ', project photo'} lazy={!detail} sizes={sizes}/><span className="gallery-expand" aria-hidden="true"><ExpandIcon/><span>View larger</span></span></a>}
       </div>
-      {thumbIndices.length > 1 && <div className="showcase-angles" aria-label="Project viewpoints">
+      {thumbIndices.length > 1 && <div className="showcase-angles" aria-label="Project viewpoints" style={{'--angle-count': thumbIndices.length} as CSSProperties}>
         {thumbIndices.map((i) => {
           const s = project.slides[i];
           const img = s.type === 'compare' ? s.after : s.img;
