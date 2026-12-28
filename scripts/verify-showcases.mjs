@@ -13,6 +13,8 @@ for(const service of services){
   assert.match(page,/571\) 729-1780/);
   const details = [...page.matchAll(/class="showcase-details" href="(\/projects\/[^"]+)"/g)].map(x=>x[1]);
   assert.ok(details.length > 0, service);
+  assert.equal((page.match(/class="gallery-expand"/g) || []).length, details.length, `${service}: every preview can expand (including single-photo projects)`);
+  assert.equal((page.match(/class="lb project-lightbox"/g) || []).length, details.length, `${service}: viewer for every project`);
   total += details.length;
   for(const href of details) {
     assert.ok(!ids.has(href),href);
@@ -20,6 +22,9 @@ for(const service of services){
     const detail = read(href.slice(1)+'index.html');
     assert.match(detail,/project-showcase-hero/);
     assert.match(detail,/id="view-1"/);
+    const viewCount = (detail.match(/id="view-\d+"/g) || []).length;
+    assert.equal((detail.match(/class="gallery-expand"/g) || []).length, viewCount + 1, `${href}: hero and every photo can expand`);
+    assert.equal((detail.match(/class="lb project-lightbox"/g) || []).length, 2, `${href}: independent hero and photo grid viewers`);
     assert.match(detail,/noindex/);
     assert.match(detail,/editorial-motion\.js/);
   }
@@ -32,4 +37,4 @@ for(const href of [...ids]){
   assert.ok(!html.includes('606-8033'));
   assert.ok(html.includes('+15717291780'));
 }
-console.log('Showcase checks passed: all 11 services / 39 project pages, noindex and updated number.');
+console.log('Showcase checks passed: all 11 services / 39 project pages, expandable previews and photos, noindex and updated number.');

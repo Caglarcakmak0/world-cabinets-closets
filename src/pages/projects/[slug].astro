@@ -56,13 +56,17 @@ const graph = [
   <Fragment slot="head">
     <style is:global>
       .project-showcase-hero .breadcrumb,.project-showcase-hero .breadcrumb a{color:var(--navy)}
-      .pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.5rem;align-items:start}
-      .pp-item{border-radius:8px;overflow:hidden;background:var(--cream-2)}
-      .pp-item>img{display:block;width:100%;height:auto}
-      .pp-cmp .cmp{width:100%;max-height:none}
-      .pp-item:only-child{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;background:none}
-      .pp-item:only-child>img{width:auto;max-height:80svh;border-radius:8px}
-      .pp-cmp:only-child .cmp{width:min(100%,80svh * var(--rn))}
+      .pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start}
+      .pp-item{border-radius:8px;min-width:0;scroll-margin-top:120px}
+      .pp-photo-link{display:block;position:relative;overflow:hidden;border-radius:8px;background:var(--cream-2)}
+      .pp-photo-link>img{display:block;width:100%;height:auto;max-height:70svh;object-fit:contain}
+      .pp-cmp .showcase-comparison{justify-items:center}
+      .pp-cmp:only-child{width:100%;max-width:960px}
+      @media(max-width:760px){.pp-grid{grid-template-columns:1fr}}
+      .pp-cmp .cmp{width:min(100%,calc(70svh * var(--rn)));max-height:none;background:var(--cream-2)}
+      .pp-item:only-child{grid-column:1/-1;justify-self:center;width:min(100%,960px)}
+      .pp-item:only-child .pp-photo-link>img{width:100%;max-height:80svh}
+      .pp-cmp:only-child .cmp{width:min(100%,calc(80svh * var(--rn)))}
       .ashburn-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,60px);align-items:center;margin-bottom:clamp(35px,6vw,80px)}
       .ashburn-detail picture{display:block}
       .ashburn-detail img{width:100%;height:auto;border-radius:8px}

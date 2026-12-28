@@ -1,22 +1,29 @@
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { VIEWER_SIZES, type ViewerImage } from './types';
+
+export function photoRatio(image: ViewerImage) { return image.w / image.h; }
+
+// The geometric mean gives unlike orientations a shared, uncropped frame.
+export function comparisonRatio(before: ViewerImage, after: ViewerImage) { return Math.sqrt(photoRatio(before) * photoRatio(after)); }
 
 export function Photo({
   image,
   alt,
   lazy = false,
   sizes = VIEWER_SIZES,
+  full = false,
 }: {
   image: ViewerImage;
   alt: string;
   lazy?: boolean;
   sizes?: string;
+  full?: boolean;
 }) {
   return (
     <img
       src={image.src}
-      srcSet={image.srcset}
-      sizes={sizes}
+      srcSet={full ? undefined : image.srcset}
+      sizes={full ? undefined : sizes}
       alt={alt}
       width={image.w}
       height={image.h}
@@ -36,6 +43,8 @@ export function Compare({
   lazy = false,
   sizes,
   presets = false,
+  full = false,
+  expand,
 }: {
   before: ViewerImage;
   after: ViewerImage;
@@ -44,18 +53,21 @@ export function Compare({
   lazy?: boolean;
   sizes?: string;
   presets?: boolean;
+  full?: boolean;
+  expand?: ReactNode;
 }) {
   const [pos, setPos] = useState(50);
+  const ratio = comparisonRatio(before, after);
   const style = {
-    '--ratio': `${after.w} / ${after.h}`,
-    '--rn': String(after.w / after.h),
+    '--ratio': String(ratio),
+    '--rn': String(ratio),
     '--pos': `${pos}%`,
   } as CSSProperties;
   const comparison = (
-    <div className="cmp" style={style}>
-      <Photo image={before} alt={`${title}, before view ${n}`} lazy={lazy} sizes={sizes} />
+    <div className="cmp" style={style} data-state={pos === 100 ? "before" : pos === 0 ? "after" : "compare"}>
+      <Photo image={before} alt={`${title}, before view ${n}`} lazy={lazy} sizes={sizes} full={full} />
       <div className="cmp-after">
-        <Photo image={after} alt={`${title}, after view ${n}`} lazy={lazy} sizes={sizes} />
+        <Photo image={after} alt={`${title}, after view ${n}`} lazy={lazy} sizes={sizes} full={full} />
       </div>
       <div className="cmp-handle" aria-hidden="true">
         <span className="cmp-knob">&#8249;&#8203;&#8250;</span>
@@ -69,8 +81,10 @@ export function Compare({
         value={pos}
         className="cmp-range"
         aria-label="Slide to compare before and after"
+        aria-valuetext={pos === 100 ? "Before photo" : pos === 0 ? "After photo" : `${pos}% before, ${100-pos}% after`}
         onChange={(e) => setPos(Number(e.target.value))}
       />
+      {expand}
     </div>
   );
   if (!presets) return comparison;

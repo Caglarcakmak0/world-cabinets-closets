@@ -557,3 +557,46 @@ html.lb-lock{overflow:hidden}
 .project-showcase-hero{padding:clamp(40px,7vw,100px) 0}
 @media(max-width:860px){.showcase-row,.project-showcase-hero{grid-template-columns:minmax(0,1fr);gap:20px}.showcase-actions{gap:.8rem}.showcase-angles a{flex-direction:column;justify-content:start;text-align:center}.showcase-angles img{width:100%;max-width:78px}}
 @media(max-width:380px){.showcase-states{gap:.1rem}.showcase-states button{padding:.35rem .55rem}}
+
+/* Project photography: an opaque, shared frame prevents either exposure
+   bleeding through. Keep the actual aspect of each picture, never stretch. */
+.cmp-after{background:inherit}
+.cmp[data-state="before"] .cmp-tag-after,.cmp[data-state="after"] .cmp-tag-before{visibility:hidden}
+.cmp:is([data-state="before"],[data-state="after"]):not(:has(.cmp-range:focus-visible)) .cmp-handle{visibility:hidden}
+.showcase-canvas{display:grid;justify-items:center}
+.showcase-comparison{display:grid;justify-items:center;width:100%;min-width:0}
+.showcase-canvas .cmp,.showcase-cover-link{aspect-ratio:var(--ratio);width:min(100%,calc(clamp(380px,66svh,560px) * var(--rn)));max-height:none;background:var(--cream-2)}
+.showcase-cover-link{position:relative}
+.showcase-states button{min-height:44px;touch-action:manipulation;transition:background .15s ease,border-color .15s ease}
+.showcase-states button:hover{background:#f0f2f4}
+.gallery-expand{position:absolute;z-index:2;right:10px;bottom:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 13px;border:1px solid rgba(255,255,255,.65);border-radius:6px;background:rgba(14,22,38,.85);color:#fff;font-size:.81rem;font-weight:600;line-height:1;text-decoration:none;touch-action:manipulation;transition:background .15s ease,transform .15s ease}
+.gallery-expand:hover,.showcase-cover-link:hover .gallery-expand,.pp-photo-link:hover .gallery-expand{background:var(--navy);color:#fff;text-decoration:none}
+.gallery-expand:active{transform:scale(.97)}
+.gallery-expand:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.project-lightbox{overscroll-behavior:contain}
+.project-lightbox .lb-shell{padding:max(18px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));overflow:hidden}
+.project-lightbox .lb-stage:has(.lb-prev){display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:12px;align-items:center}
+.project-lightbox .lb-nav{position:relative;inset:auto;margin:0;touch-action:manipulation}
+.project-lightbox .lb-close{flex:none;touch-action:manipulation}
+.project-lightbox .lb-thumbs{position:relative;overscroll-behavior-x:contain;width:100%;min-width:0}
+.project-lightbox .lb-slide{min-width:0;min-height:0}
+.project-lightbox .lb-photo img{width:100%;height:100%;object-fit:contain}
+.project-lightbox .showcase-comparison{height:100%;grid-template-rows:minmax(0,1fr) auto;align-items:center}
+.project-lightbox .cmp{width:min(100cqw,calc((100cqh - 62px) * var(--rn)));max-height:none}
+.project-lightbox .showcase-states{padding:9px 0}
+.project-lightbox .showcase-states button{color:#fff}
+.project-lightbox .showcase-states button:hover,.project-lightbox .showcase-states button[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.project-lightbox .showcase-states button:focus-visible{outline-color:#fff}
+@media(max-width:760px){
+ .showcase-canvas .cmp,.showcase-cover-link{width:min(100%,calc(70svh * var(--rn)))}
+ .project-lightbox .lb-shell{padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:8px}
+ .project-lightbox .lb-head{gap:8px}
+ .project-lightbox .lb-title{font-size:1.04rem}
+ .project-lightbox .lb-stage:has(.lb-prev){grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px}
+ .project-lightbox .lb-stage:has(.lb-prev) .lb-slide{grid-column:1/-1;grid-row:1}
+ .project-lightbox .lb-nav{grid-row:2;justify-self:center;width:44px;height:44px}
+ .project-lightbox .lb-prev{grid-column:1}.project-lightbox .lb-next{grid-column:2}
+ .project-lightbox .lb-thumb{width:64px;height:48px}
+}
+@media(max-width:380px){.gallery-expand{gap:4px;padding:8px}.gallery-expand svg{width:17px;height:17px}}
+@media(prefers-reduced-motion:reduce){.gallery-expand,.showcase-states button{transition:none}.gallery-expand:active{transform:none}}
