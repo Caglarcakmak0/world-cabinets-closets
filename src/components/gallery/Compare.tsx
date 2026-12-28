@@ -58,13 +58,17 @@ export function Compare({
 }) {
   const [pos, setPos] = useState(50);
   const ratio = comparisonRatio(before, after);
+  const maxAxisCrop = 1 - Math.sqrt(Math.min(photoRatio(before), photoRatio(after)) / Math.max(photoRatio(before), photoRatio(after)));
+  // Fill the inline comparison only if both originals lose at most 15%
+  // on one axis. Large orientation changes and the full viewer stay uncropped.
+  const fit = !full && maxAxisCrop <= .15 ? 'cover' : 'contain';
   const style = {
     '--ratio': String(ratio),
     '--rn': String(ratio),
     '--pos': `${pos}%`,
   } as CSSProperties;
   const comparison = (
-    <div className="cmp" style={style} data-state={pos === 100 ? "before" : pos === 0 ? "after" : "compare"}>
+    <div className="cmp" style={style} data-fit={fit} data-state={pos === 100 ? "before" : pos === 0 ? "after" : "compare"}>
       <Photo image={before} alt={`${title}, before view ${n}`} lazy={lazy} sizes={sizes} full={full} />
       <div className="cmp-after">
         <Photo image={after} alt={`${title}, after view ${n}`} lazy={lazy} sizes={sizes} full={full} />

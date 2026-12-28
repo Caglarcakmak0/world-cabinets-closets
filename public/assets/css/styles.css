@@ -561,6 +561,7 @@ html.lb-lock{overflow:hidden}
 /* Project photography: an opaque, shared frame prevents either exposure
    bleeding through. Keep the actual aspect of each picture, never stretch. */
 .cmp-after{background:inherit}
+.cmp[data-fit="cover"] img{object-fit:cover}
 .cmp[data-state="before"] .cmp-tag-after,.cmp[data-state="after"] .cmp-tag-before{visibility:hidden}
 .cmp:is([data-state="before"],[data-state="after"]):not(:has(.cmp-range:focus-visible)) .cmp-handle{visibility:hidden}
 .showcase-canvas{display:grid;justify-items:center}
