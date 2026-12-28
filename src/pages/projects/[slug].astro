@@ -5,6 +5,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectPhotos from '../../components/gallery/ProjectPhotos';
 import ProjectShowcase from '../../components/gallery/ProjectShowcase';
 import AshburnDesignDetails from '../../components/gallery/AshburnDesignDetails';
+import ProjectDesignDetails from '../../components/gallery/ProjectDesignDetails';
+import { PROJECT_DESIGN_DETAILS } from '../../components/gallery/designDetailsData';
 import { toViewerProject, toViewerImage, projectMeta } from '../../components/gallery/data';
 import { SERVICES, SITE_URL, BUSINESS_NAME } from '../../consts';
 
@@ -26,6 +28,7 @@ const description =
 
 const project = await toViewerProject(entry.id, d);
 const ashburn = entry.id === 'kitchen-remodeling-ashburn-va';
+const hasDesignDetails = Boolean(PROJECT_DESIGN_DETAILS[entry.id]);
 const extraPhoto = (n: number) => { const slide = d.slides[n + 3]; return slide?.type === 'image' ? slide.img : undefined; };
 const ashburnPhotos = ashburn ? {cooktop: await toViewerImage(extraPhoto(4)!), island: await toViewerImage(extraPhoto(3)!), blue: await toViewerImage(extraPhoto(2)!)} : undefined;
 const og = await getImage({ src: d.cover, format: 'jpeg', width: 1200 });
@@ -83,6 +86,10 @@ const graph = [
       .ashburn-swatches button[aria-pressed="true"]{border-color:var(--navy)}
       .ashburn-swatches button span{display:block;border-radius:50%;width:25px;height:25px;border:1px solid #aaa}
       @media(max-width:760px){.ashburn-detail{grid-template-columns:1fr}}
+      .project-design-detail img{display:block;width:auto;max-width:100%;height:auto;max-height:70svh;object-fit:contain;justify-self:center}
+      .palette-note{font-size:.875rem;color:var(--muted);margin-top:.7rem}
+      .project-palette-sample{min-height:180px;border-radius:8px;display:grid;align-items:end;justify-items:start;padding:1rem}
+      .project-palette-sample span{background:var(--cream);color:var(--navy);padding:.45rem .7rem;border-radius:4px}
       .pp-back{margin-top:2.5rem;text-align:center}
     </style>
   </Fragment>
@@ -121,7 +128,8 @@ const graph = [
         {ashburnPhotos && <AshburnDesignDetails client:visible photos={ashburnPhotos}/>}
         <h3>Explore every view</h3>
       </div>}
-            <ProjectPhotos client:visible project={project} />
+      {hasDesignDetails && <><ProjectDesignDetails client:visible project={project} bathroom={d.service === 'bathroom-remodeling'} /><h3>Explore every view</h3></>}
+      <ProjectPhotos client:visible project={project} />
       <p class="pp-back"><a class="btn btn-ghost" href={`/${svc.slug}/#project-gallery`}>All {svc.name} projects <span class="arrow">→</span></a></p>
     </div>
   </section>
