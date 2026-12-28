@@ -17,6 +17,13 @@ const mapQuery = `${BUSINESS_NAME}, ${SHOWROOM_ADDRESS}`;
 export const MAP_EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3107.108252021842!2d-77.3312977!3d38.852879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x435d66a4a9f565b%3A0xf179ae310821c89c!2sWorld%20Cabinets%20and%20Closets!5e0!3m2!1sen!2sus!4v1797520246134!5m2!1sen!2sus';
 export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?${new URLSearchParams({ api: '1', destination: mapQuery })}`;
 
+// Public profiles verified for this business. The Maps CID matches MAP_EMBED_URL.
+export const REVIEW_PROFILES = {
+  google: 'https://www.google.com/maps?cid=17400130160935684252',
+  houzz: 'https://www.houzz.com/professionals/custom-closet-designer/world-cabinets-and-closets-pfvwus-pf~1262892962',
+  thumbtack: 'https://www.thumbtack.com/va/fairfax/closet-builders/world-cabinets-closets/service/465454314311270403',
+} as const;
+
 /**
  * The 11 service pages. `slug` is the new URL (/<slug>/), `legacy` the old
  * GitHub Pages file name (301-redirected), `gallery` the folder under

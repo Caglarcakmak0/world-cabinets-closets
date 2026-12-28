@@ -19,7 +19,7 @@ const preview = await Promise.all(entries.map(async e => ({entry:e,project:await
     </div>
     <ul class="showcase-list" role="list">
       {preview.map(({entry:e, project}) => (
-        <li class="showcase-row">
+        <li class="showcase-row" id={`project-${e.id}`}>
           <div class="showcase-copy">
             <p class="eyebrow">{svc.name} · {e.data.city}, VA</p>
             <h3><a href={`/projects/${e.id}/`}>{e.data.city} <em>{svc.name === 'Kitchen Remodeling' ? 'kitchen' : svc.name === 'Bathroom Remodeling' ? 'bathroom' : svc.name.toLowerCase()}.</em></a></h3>

@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectGallery from '../components/gallery/ProjectGallery.astro';
 import Hero from '../components/sections/Hero.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
-import { SITE_URL } from '../consts';
+import { SERVICES, SITE_URL, type ServiceSlug } from '../consts';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -15,6 +15,22 @@ const { entry } = Astro.props;
 const s = entry.data;
 const path = `/${s.slug}/`;
 const url = `${SITE_URL}${path}`;
+
+// Contextual links for customers considering adjacent rooms and storage needs.
+const relatedServices = {
+  'kitchen-remodeling': ['custom-pantries', 'bathroom-remodeling', 'laundry-rooms'],
+  'bathroom-remodeling': ['kitchen-remodeling', 'walk-in-closets', 'laundry-rooms'],
+  'walk-in-closets': ['reach-in-closets', 'kids-closets', 'mudrooms'],
+  'reach-in-closets': ['walk-in-closets', 'kids-closets', 'mudrooms'],
+  'custom-pantries': ['kitchen-remodeling', 'laundry-rooms', 'mudrooms'],
+  'laundry-rooms': ['mudrooms', 'custom-pantries', 'kitchen-remodeling'],
+  'mudrooms': ['laundry-rooms', 'reach-in-closets', 'custom-pantries'],
+  'home-libraries': ['tv-center', 'basement-remodeling'],
+  'tv-center': ['home-libraries', 'basement-remodeling'],
+  'kids-closets': ['reach-in-closets', 'walk-in-closets'],
+  'basement-remodeling': ['tv-center', 'home-libraries', 'bathroom-remodeling'],
+} satisfies Record<ServiceSlug, ServiceSlug[]>;
+const nearbyServices = relatedServices[s.slug].map((slug) => SERVICES.find((service) => service.slug === slug)!);
 
 const pillIcons = [
   '<path d="M3 3h18v18H3zM3 9h18M9 3v18"/>',
@@ -112,6 +128,26 @@ const graph = [
 </section>
 )}
 
+<!-- Related project galleries -->
+<nav class="related-galleries bg-white" aria-label="Related project galleries">
+  <div class="container">
+    <div class="related-galleries-inner">
+      <h2>Explore Related Project Galleries</h2>
+      <ul>
+        {nearbyServices.map((service) => <li><a href={`/${service.slug}/`}>{service.name} <span aria-hidden="true">&rarr;</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+</nav>
+
 <!-- CTA -->
 <CtaBand image={s.cta.image} h2={s.cta.h2} text={s.cta.text} button={s.cta.button} />
 </BaseLayout>
+
+<style>
+  .related-galleries-inner { padding: clamp(2rem,4vw,3rem) 0; border-top: 1px solid var(--line); }
+  .related-galleries h2 { font-size: clamp(1.3rem, 2.2vw, 1.65rem); margin: 0 0 .45rem; }
+  .related-galleries ul { display: flex; flex-wrap: wrap; column-gap: 1.8rem; row-gap: 0; margin: 0; padding: 0; list-style: none; }
+  .related-galleries a { display: inline-flex; align-items: center; min-height: 44px; column-gap: .35rem; padding: .5rem 0; color: var(--navy); text-decoration: underline; text-underline-offset: .2em; }
+  .related-galleries a:hover { color: var(--orange-text); }
+</style>

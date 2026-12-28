@@ -6,7 +6,7 @@
  */
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_URL, BUSINESS_NAME, PHONE_TEL, EMAIL, ADDRESS, type NavKey } from '../consts';
+import { SITE_URL, BUSINESS_NAME, PHONE_TEL, EMAIL, ADDRESS, REVIEW_PROFILES, type NavKey } from '../consts';
 
 interface Props {
   title: string;
@@ -43,7 +43,9 @@ const business = {
   '@type': 'HomeAndConstructionBusiness',
   '@id': `${SITE_URL}/#business`,
   name: BUSINESS_NAME,
+  alternateName: 'World Cabinets and Closets',
   url: `${SITE_URL}/`,
+  hasMap: REVIEW_PROFILES.google,
   logo: `${SITE_URL}/assets/img/logo.png`,
   image: `${SITE_URL}/assets/img/home/04.jpg`,
   telephone: PHONE_TEL,
@@ -56,6 +58,7 @@ const business = {
     'https://www.instagram.com/worldcabinetsandclosets',
     'https://www.tiktok.com/@world.cabinets.an',
     'https://www.youtube.com/channel/UCfHDie9PL10sFqHPHX2N8YA',
+    ...Object.values(REVIEW_PROFILES),
   ],
   email: EMAIL,
   address: {

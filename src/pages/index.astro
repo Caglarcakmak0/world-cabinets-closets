@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 import VideoSection from '../components/sections/VideoSection.astro';
+import { REVIEW_PROFILES } from '../consts';
 
 const css = "\n  /* H4: plain upright ampersand instead of the Playfair swash glyph */\n  .amp{font-family:\"DM Serif Display Amp\",var(--serif);font-weight:400}\n  /* H4: forced 2-line break in the \"Why Choose\" heading;\n     dropped under 420px where line 1 no longer fits, so it wraps naturally */\n  .brk{display:inline}\n  @media(max-width:419px){.brk{display:none}}\n  /* H6: keep the CTA heading on a single line at desktop widths only */\n  @media(min-width:900px){\n    .cta-oneline{white-space:nowrap;font-size:clamp(1.45rem,2.2vw,2rem)}\n  }\n";
 ---
@@ -109,10 +110,18 @@ const css = "\n  /* H4: plain upright ampersand instead of the Playfair swash gl
   <div class="container reviews-layout">
     <div>
       <p class="eyebrow">Google Reviews</p>
-      <h2>Our Customers Experience</h2>
+      <h2>What Our Customers Say</h2>
       <p class="review-score"><strong>5.0</strong> <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span></p>
       <p>27 Google reviews <small>as of November 1, 2026</small></p>
-      <a class="btn btn-navy" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x435d66a4a9f565b:0xf179ae310821c89c" target="_blank" rel="noopener">Read Reviews on Google <span class="arrow">→</span></a>
+      <a class="btn btn-navy" href={REVIEW_PROFILES.google} target="_blank" rel="noopener">Read Reviews on Google <span class="arrow">→</span></a>
+      <nav class="review-sources" aria-label="More independent customer reviews">
+        <p>More independent customer reviews</p>
+        <ul>
+          <li><a href={REVIEW_PROFILES.houzz} target="_blank" rel="noopener">Read reviews on Houzz <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href={REVIEW_PROFILES.thumbtack} target="_blank" rel="noopener">Read reviews on Thumbtack <span aria-hidden="true">&#8599;</span></a></li>
+        </ul>
+        <p class="review-contact">For current contact details, see our <a href="/contact/">contact page</a>.</p>
+      </nav>
     </div>
     <div class="review-cards">
       <article class="review-card">
@@ -153,3 +162,13 @@ const css = "\n  /* H4: plain upright ampersand instead of the Playfair swash gl
 <!-- FOOTER -->
   <script is:inline slot="scripts" src="/assets/js/videos.js" defer></script>
 </BaseLayout>
+
+<style>
+  .review-sources { margin-top: 1.5rem; }
+  .review-sources > p:first-child { font-size: .92rem; font-weight: 600; margin-bottom: .35rem; }
+  .review-sources ul { list-style: none; margin: 0; padding: 0; }
+  .review-sources li a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--navy); font-size: .94rem; text-decoration: underline; text-underline-offset: .2em; }
+  .review-contact { margin-top: .5rem; font-size: .85rem; }
+  .review-contact a { text-decoration: underline; text-underline-offset: .2em; }
+  .review-sources a:hover { color: var(--orange-text); }
+</style>

@@ -2,7 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
-import { SITE_URL } from '../consts';
+import { getCollection } from 'astro:content';
+import { SERVICES, SITE_URL } from '../consts';
+
+const projects = await getCollection('projects');
+const cities = [...new Set(projects.map((project) => project.data.city))].sort((a, b) => a.localeCompare(b, 'en-US'));
+const locations = cities.map((city) => ({
+  city,
+  projects: projects.filter((project) => project.data.city === city).sort((a, b) => a.data.service.localeCompare(b.data.service)).map((project) => ({
+    href: `/${project.data.service}/#project-${project.id}`,
+    label: SERVICES.find((service) => service.slug === project.data.service)!.name,
+  })),
+}));
 
 const graph = [
   {
@@ -38,6 +49,7 @@ const graph = [
     <div class="section-head">
       <p class="eyebrow">Recent Work</p>
       <h2>Featured Projects</h2>
+      <p><a class="location-jump" href="#project-locations">Browse projects by location <span aria-hidden="true">&darr;</span></a></p>
     </div>
     <div class="gallery gallery-3">
       <a class="g-item" href="/kitchen-remodeling/"><picture class="optimized-picture"><source type="image/webp" srcset="/assets/img/kitchen/03-768w.webp 768w, /assets/img/kitchen/03-1200w.webp 1200w, /assets/img/kitchen/03.webp 1920w" sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 1200px) calc((100vw - 86.4px) / 3), 371.2px"><img fetchpriority="low" src="/assets/img/kitchen/03.jpg" alt="Kitchen Remodeling" width="1920" height="1440"></picture><span class="g-cap"><h3>Kitchen Remodeling</h3></span></a>
@@ -55,8 +67,43 @@ const graph = [
   </div>
 </section>
 
+<!-- LOCAL PROJECT INDEX -->
+<section class="bg-cream pad" id="project-locations" aria-labelledby="project-locations-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Northern Virginia</p>
+      <h2 id="project-locations-title">Explore Our Work by Location</h2>
+      <p>Browse completed projects across {locations.length} Virginia communities. Choose a service under a location to see the project's photos.</p>
+    </div>
+    <div class="location-columns">
+      {locations.map(({city, projects}) => (
+        <div class="location-group">
+          <h3>{city}, VA</h3>
+          <ul>
+            {projects.map(({href, label}) => <li><a href={href} aria-label={`${label} in ${city}, Virginia`}>{label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <CtaBand image="img/kitchen/06" h2={"Ready to Start Your Project?"} text={"Let's bring the same craftsmanship and attention to detail to your home. Book a free consultation and tell us about the space you have in mind."} button={"Book a Free Consultation"} href="/contact/" />
 
 <!-- FOOTER -->
 </BaseLayout>
+
+<style>
+  .location-jump { color: var(--navy); text-decoration: underline; text-underline-offset: .2em; }
+  .location-jump:hover { color: var(--orange-text); }
+  .location-columns { columns: 4; column-gap: 2rem; }
+  .location-group { break-inside: avoid; border-top: 1px solid var(--line); padding-top: 1rem; margin-bottom: 1.5rem; min-width: 0; }
+  .location-group h3 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: .35rem; color: var(--ink); }
+  .location-group ul { list-style: none; margin: 0; padding: 0; }
+  .location-group a { display: block; min-height: 44px; padding: .55rem 0; color: var(--navy); text-decoration: underline; text-underline-offset: .2em; font-size: .96rem; }
+  .location-group a:hover, .location-group a:focus-visible { color: var(--orange-text); }
+  @media (max-width: 1024px) { .location-columns { columns: 3; } }
+  @media (max-width: 680px) { .location-columns { columns: 2; column-gap: 1rem; } }
+  @media (max-width: 340px) { .location-columns { columns: 1; } }
+</style>
