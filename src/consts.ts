@@ -21,7 +21,6 @@ export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?${new URLSearchP
 export const REVIEW_PROFILES = {
   google: 'https://www.google.com/maps?cid=17400130160935684252',
   houzz: 'https://www.houzz.com/professionals/custom-closet-designer/world-cabinets-and-closets-pfvwus-pf~1262892962',
-  thumbtack: 'https://www.thumbtack.com/va/fairfax/closet-builders/world-cabinets-closets/service/465454314311270403',
 } as const;
 
 /**

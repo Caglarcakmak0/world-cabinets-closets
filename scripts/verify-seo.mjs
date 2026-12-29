@@ -12,7 +12,6 @@ assert.deepEqual([...new Set(linked)].sort(), [...sitemap].sort(), 'llms.txt and
 const reviewProfiles = [
   'https://www.google.com/maps?cid=17400130160935684252',
   'https://www.houzz.com/professionals/custom-closet-designer/world-cabinets-and-closets-pfvwus-pf~1262892962',
-  'https://www.thumbtack.com/va/fairfax/closet-builders/world-cabinets-closets/service/465454314311270403',
 ];
 const titles = new Set();
 const descriptions = new Set();
@@ -33,7 +32,8 @@ for (const url of sitemap) {
   assert.ok(page, `${url}: missing WebPage JSON-LD`);
   const business = graph.find((node) => node['@id'] === `${site}/#business`);
   assert.equal(business?.name, 'World Cabinets & Closets');
-  assert.equal(new Set(business?.sameAs).size, 7);
+  assert.equal(new Set(business?.sameAs).size, 6);
+  assert.ok(!business.sameAs.some((profile) => new URL(profile).hostname.endsWith('thumbtack.com')), `${url}: retired directory profile must not be in sameAs`);
   assert.ok(reviewProfiles.every((profile) => business.sameAs.includes(profile)));
   assert.equal(business.hasMap, reviewProfiles[0]);
   assert.ok(!('aggregateRating' in business) && !('review' in business));
@@ -54,6 +54,7 @@ for (const url of sitemap) {
   }
 }
 const home = read('index.html');
+assert.ok(!/thumbtack\.com/i.test(home), 'Retired directory profile must not be linked on the homepage');
 for (const profile of reviewProfiles) {
   assert.ok(home.includes(`href="${profile}"`), `Missing visible review destination ${profile}`);
 }
