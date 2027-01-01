@@ -26,6 +26,9 @@ for(const service of services){
     const viewCount = (detail.match(/id="view-\d+"/g) || []).length;
     assert.equal((detail.match(/class="gallery-expand"/g) || []).length, viewCount + 1, `${href}: hero and every photo can expand`);
     assert.equal((detail.match(/class="lb project-lightbox"/g) || []).length, 2, `${href}: independent hero and photo grid viewers`);
+    const photosIsland = detail.match(/<astro-island[^>]+component-url="[^"]*\/ProjectPhotos\.[^"]+"[^>]*>/)?.[0];
+    assert.ok(photosIsland, `${href}: photo grid island exists`);
+    assert.match(photosIsland,/\bclient="load"/, `${href}: lightbox hydrates before visitors scroll to photos`);
     assert.match(detail,/noindex/);
     assert.match(detail,/editorial-motion\.js/);
     const hasNewDesign = (service === 'kitchen-remodeling' || service === 'bathroom-remodeling') && !href.includes('kitchen-remodeling-ashburn-va');

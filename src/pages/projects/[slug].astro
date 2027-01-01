@@ -129,7 +129,8 @@ const graph = [
         <h3>Explore every view</h3>
       </div>}
       {hasDesignDetails && <><ProjectDesignDetails client:visible project={project} bathroom={d.service === 'bathroom-remodeling'} /><h3>Explore every view</h3></>}
-      <ProjectPhotos client:visible project={project} />
+      {/* Hydrate photo controls with the page so quick scrolls can open the modal. */}
+      <ProjectPhotos client:load project={project} />
       <p class="pp-back"><a class="btn btn-ghost" href={`/${svc.slug}/#project-gallery`}>All {svc.name} projects <span class="arrow">→</span></a></p>
     </div>
   </section>
